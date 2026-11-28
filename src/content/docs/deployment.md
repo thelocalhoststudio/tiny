@@ -42,7 +42,7 @@ Tiny requires one critical environment variable: `SITE_URL`.
 
 | Variable | Description | Example |
 | :--- | :--- | :--- |
-| `SITE_URL` | Canonical URL of your site (without trailing slash) | `https://fieldnotes.example` |
+| `SITE_URL` | Canonical URL of your site (without trailing slash) | `https://example.com` |
 
 `SITE_URL` is used to generate:
 - Canonical link tags `<link rel="canonical">`
@@ -120,7 +120,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
         env:
-          SITE_URL: https://yourusername.github.io/tiny
+          SITE_URL: https://example.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

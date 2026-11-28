@@ -18,12 +18,12 @@ Configuration can be set globally in `src/site.config.ts` (theme defaults) or cu
 Basic site and author metadata:
 
 ```yaml
-title: Field Notes
-description: A small independent space for notes, essays, and experiments.
+title: Tiny
+description: A minimalist, content-first publishing theme for Astro.
 locale: en
 author:
-  name: John Doe
-  url: https://fieldnotes.example
+  name: Your Name
+  url: https://example.com
   avatar: /images/avatar.svg
 ```
 
@@ -54,9 +54,9 @@ footerLinks:
 
 socialLinks:
   - label: Mastodon
-    url: https://mastodon.social/@fieldnotes
+    url: https://mastodon.social
   - label: GitHub
-    url: https://github.com/fieldnotes
+    url: https://github.com/thelocalhoststudio/tiny
 
 footerCredits: Built with Tiny
 ```
@@ -85,10 +85,10 @@ Open Graph, Twitter cards, and title templating:
 
 ```yaml
 seo:
-  siteUrl: https://fieldnotes.example
+  siteUrl: https://example.com
   defaultOgImage: /images/og-default.png
   titleTemplate: "%s | %s"
-  twitterHandle: "@fieldnotes"
+  twitterHandle: ""
 ```
 
 ### 5. Theme

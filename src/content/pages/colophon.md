@@ -3,7 +3,7 @@ title: Colophon
 description: How this site is built.
 ---
 
-Field Notes is intentionally simple, both to write for and to read. It runs
+This site is intentionally simple, both to write for and to read. It runs
 on **Tiny**, an editorial publishing theme for Astro.
 
 - Built with [Astro](https://astro.build), statically generated with zero client-side frameworks

@@ -1,10 +1,10 @@
 ---
-title: Field Notes
-description: A small independent space for notes, essays, and experiments.
+title: Tiny
+description: A minimalist, content-first publishing theme for Astro.
 locale: en
 author:
-  name: John Doe
-  url: https://fieldnotes.example
+  name: Your Name
+  url: https://example.com
   avatar: /images/avatar.svg
 headerLinks:
   - label: Blog
@@ -24,9 +24,9 @@ footerLinks:
     url: /rss.xml
 socialLinks:
   - label: Mastodon
-    url: https://mastodon.social/@fieldnotes
+    url: https://mastodon.social
   - label: GitHub
-    url: https://github.com/fieldnotes
+    url: https://github.com/thelocalhoststudio/tiny
 footerCredits: Built with Tiny
 browse:
   dimensions:

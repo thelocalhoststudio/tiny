@@ -17,7 +17,7 @@ enough teams have shipped a client-side app for what was really a document,
 and paid for it in load time, that "just render the HTML" stopped sounding
 old-fashioned.
 
-Field notes from that direction, on a small photo taken during a site
+Working notes from that direction, on a small photo taken during a site
 migration last month:
 
 ![A messy desk with a laptop, a notebook, and a cold cup of coffee, mid-migration](/images/posts/notebook-desk.svg)

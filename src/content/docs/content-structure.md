@@ -13,7 +13,7 @@ Tiny defines four collections in `src/content.config.ts`:
 
 | Collection | Base Directory | Routing | Purpose |
 | :--- | :--- | :--- | :--- |
-| `posts` | `src/content/posts/` | `/posts/[...slug]` | Articles, essays, and field notes |
+| `posts` | `src/content/posts/` | `/posts/[...slug]` | Articles, essays, and working notes |
 | `pages` | `src/content/pages/` | `/[...slug]` | Top-level static pages (`about`, `colophon`, `now`) |
 | `docs` | `src/content/docs/` | `/docs/[...slug]` | User documentation and technical guides |
 | `site` | `src/content/site/` | Internal | Global vault configuration override (`config.md`) |

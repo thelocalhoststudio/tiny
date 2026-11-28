@@ -40,7 +40,7 @@ cp .env.example .env
 In `.env`, configure your site URL (used for canonical links, sitemaps, and RSS feeds):
 
 ```sh
-SITE_URL=https://your-domain.example
+SITE_URL=https://example.com
 ```
 
 ## Available Scripts

@@ -1,22 +1,21 @@
 ---
 title: Now
-description: What I'm currently doing, reading, and thinking about.
+description: A public page stating what you are focused on at this point in your life.
 updated: 2026-08-15
 ---
 
-A [now page](https://nownownow.com/about), updated occasionally.
+This is an example [now page](https://nownownow.com/about) — a public statement of current priorities, projects, and reading.
 
-## Working on
+## Current focus
 
-Slowly rewriting an old side project to remove everything it doesn't need.
-Most of the work so far has been deletion.
+- Exploring minimal publishing architectures and static web delivery.
+- Refining reading typography and digital reading environments.
+- Authoring notes and essays with durable plain-text tools.
 
 ## Reading
 
-A stack of essays about editorial tools and small web publishing, one
-long novel that's taking all year.
+- Books and essays on typography, design history, and software tools.
 
-## Thinking about
+## Status
 
-How much software gets built to look finished rather than to be useful.
-There's a difference, and it shows up in the small decisions.
+- Writing and publishing from an independent home on the web.

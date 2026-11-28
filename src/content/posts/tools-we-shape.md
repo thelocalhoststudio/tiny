@@ -31,7 +31,7 @@ or install a plugin when you run out of ideas.
 > original thought. When the boundary is fixed, creativity is forced outward into
 > the ideas themselves.
 
-When establishing [[Introducing Field Notes]], our goal was to bring that same
+When establishing [[Introducing Tiny]], our goal was to bring that same
 quiet boundary to the web. By pairing plain Markdown with [Lightweight Web Design](./lightweight-web-design.md),
 publishing becomes as straightforward as filing a note.
 
