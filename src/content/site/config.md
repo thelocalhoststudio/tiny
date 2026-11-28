@@ -26,7 +26,7 @@ socialLinks:
   - label: Mastodon
     url: https://mastodon.social
   - label: GitHub
-    url: https://github.com
+    url: https://github.com/thelocalhoststudio/tiny
 footerCredits: Built with Tiny
 browse:
   dimensions:
