@@ -1,22 +1,20 @@
 ---
 title: About
-description: Who's behind Field Notes, and why it exists.
+description: An example about page demonstrating site purpose and editorial direction.
 ---
 
-Field Notes is a small, independent website. It's run by one person, updated
-irregularly, and built to stay out of its own way.
+This is an example **About** page for **Tiny**, a minimalist publishing theme for [Astro](https://astro.build).
 
-There's no editorial calendar and no growth target. Posts go up when there's
-something worth saying — a working note, a short essay, an observation that
-survived a week of second-guessing.
+A personal publishing site should be mostly content, not chrome. This page provides a template to introduce yourself, your publication, or the ideas behind your work.
 
 ## What you'll find here
 
-Mostly writing about software, the web, and the practice of making small
-things well. Occasionally something unrelated sneaks in, because that's how
-personal sites are supposed to work.
+In a typical personal site or publication built with Tiny:
 
-## Get in touch
+- **Essays and Notes**: Long-form articles, working notes, and field observations.
+- **Durable Plain Text**: Content authored cleanly in Markdown with Obsidian-compatible wikilinks, callouts, and math.
+- **Exploration**: A multi-dimensional Browse engine and full-text search to navigate ideas across topics and years.
 
-There's no contact form here on purpose. If you've read something and want
-to argue with it, that's a good sign — hold onto the thought.
+## Customizing this page
+
+You can edit this page directly in `src/content/pages/about.md`. Add your bio, project links, or colophon notes to tailor it to your needs.

@@ -10,7 +10,7 @@ meta:
 
 Every publishing tool eventually needs a page like this one — proof that the
 basics work, written well enough that it's worth reading on its own. Here's
-what Field Notes supports, in the order you'd actually reach for it.
+what Tiny supports, in the order you'd actually reach for it.
 
 ## Headings and paragraphs
 

@@ -26,7 +26,7 @@ draft is only the raw material.
 
 ## Publish when it's ready, not when it's timely
 
-Field Notes has no publishing schedule for exactly this reason. A post goes
+Independent publishing needs no editorial schedule for exactly this reason. A post goes
 up when the argument holds together, not on a Tuesday because that's when
 engagement is supposedly highest. That's a small luxury, and it's available
 to anyone willing to own their own platform instead of renting someone
