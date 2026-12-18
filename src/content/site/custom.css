@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&display=swap");
+
+/* TEST custom.css (feat/custom-css preview only). Each rule below should be
+   easy to spot; remove this file before merging. */
+
+/* 1. Accent colour: links, the active nav item and Newer/Older turn blue
+      (light and dark). */
+:root {
+  --primary: light-dark(#1f5f8b, #7fb3d9);
+}
+
+/* 2. Devanagari font: the Marathi post renders in Mukta. Geist stays first,
+      so English text is unchanged. */
+:root {
+  --font-script-sans: "Mukta";
+}
+
+/* 3. Focus mode: the note on /posts/four-steps is a size larger. */
+article[data-focus] .content-body {
+  font-size: var(--text-xl);
+}
