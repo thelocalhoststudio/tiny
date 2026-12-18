@@ -13,7 +13,7 @@ const siteConfig = await getConfig();
 ---
 
 <Base title={page.data.title} description={page.data.description}>
-  <article>
+  <article lang={page.data.lang}>
     <ContentHeader
       title={page.data.title}
       description={page.data.description}

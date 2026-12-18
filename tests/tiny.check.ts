@@ -115,6 +115,26 @@ assert.equal(
 assert.match(excerpt('word '.repeat(60), 40), /^(word ){6}word…$/);
 console.log('✓ text utils: ok');
 
+// 4.1 slugify: ASCII and accented Latin slugs are unchanged (no URL breakage)
+assert.equal(slugify('Autumn in Kyoto'), 'autumn-in-kyoto');
+assert.equal(slugify('  On Intentional Software!  '), 'on-intentional-software');
+assert.equal(slugify('Tools & Craft'), 'tools-and-craft');
+assert.equal(slugify('Café Crème'), 'cafe-creme');
+assert.equal(slugify('Release 2.0 notes'), 'release-2-0-notes');
+assert.equal(slugify('road-trips'), 'road-trips');
+assert.equal(slugify(''), '');
+assert.equal(slugify(undefined), '');
+
+// 4.2 slugify: non-Latin scripts keep their letters and combining marks
+assert.equal(slugify('किल्ले'), 'किल्ले');
+assert.equal(slugify('राजगड किल्ला'), 'राजगड-किल्ला');
+assert.equal(slugify('सह्याद्री: ट्रेक २०२६'), 'सह्याद्री-ट्रेक-२०२६');
+assert.equal(slugify('Rajgad राजगड'), 'rajgad-राजगड');
+assert.equal(slugify('東京の朝'), '東京の朝');
+assert.equal(slugify('오늘은 맑음'), '오늘은-맑음');
+assert.equal(slugify('Ελληνικά Νέα'), 'ελληνικα-νεα'); // Greek accents fold like Latin ones
+console.log('✓ unicode slugify: ok');
+
 // 5. Contextual Browse Breadcrumbs
 import { getPostBreadcrumbs } from '../src/utils/browse.ts';
 

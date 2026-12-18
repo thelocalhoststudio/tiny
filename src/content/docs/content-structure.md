@@ -44,7 +44,8 @@ meta:
 - `description` *(optional, string)*: Short summary used in post indexes, search excerpts, and Open Graph metadata.
 - `updated` *(optional, date)*: Date of the most recent revision. Displayed alongside the publication date when present.
 - `draft` *(optional, boolean, default: `false`)*: When set to `true`, excludes the entry from production builds and RSS feeds.
-- `tags` *(optional, array of strings)*: Taxonomy tags. Tags must contain letters only (`^[a-zA-Z]+(?:-[a-zA-Z]+)*$`) and are automatically converted to lowercase.
+- `tags` *(optional, array of strings)*: Taxonomy tags. Tags must contain letters only, in any script (`travel`, `road-trips`, `किल्ले`), optionally joined by hyphens, and are automatically converted to lowercase.
+- `lang` *(optional, string)*: Language of the post as a BCP 47 tag (`mr`, `en-GB`). Set on the post's `<article lang>`, so screen readers, hyphenation and fonts treat it correctly; the page itself keeps the site `locale`. Also accepted on pages.
 - `meta` *(optional, record of strings or string arrays)*: Extension point for custom Browse dimensions (e.g. `topic: Photography`).
 
 ## Pages and Docs Schema

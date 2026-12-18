@@ -26,11 +26,12 @@ const posts = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
+    lang: z.string().optional(),
     tags: z
       .array(
         z.string().regex(
-          /^[a-zA-Z]+(?:-[a-zA-Z]+)*$/,
-          'Tags must contain only letters.',
+          /^[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*$/u,
+          'Tags must contain only letters (any script), joined by hyphens.',
         ),
       )
       .transform(removeDupsAndLowerCase)
@@ -45,6 +46,7 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     updated: z.coerce.date().optional(),
+    lang: z.string().optional(),
   }),
 });
 

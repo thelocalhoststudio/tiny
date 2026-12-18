@@ -17,16 +17,26 @@ export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+/**
+ * URL-safe slug that keeps letters from any script.
+ *
+ * Latin diacritics are folded (`Café` → `cafe`), so ASCII and accented
+ * Latin input produces exactly the same slugs as before. Letters and
+ * combining marks from other scripts are kept: Devanagari vowel signs
+ * and viramas are marks (\p{M}), and dropping them would corrupt words
+ * (`किल्ले` must not become `कलल`).
+ */
 export function slugify(str?: string): string {
   if (!str) return '';
 
   return str
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
     .trim()
     .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
 }
 

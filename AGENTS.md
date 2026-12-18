@@ -126,8 +126,8 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 ## 5. Content Conventions
 
 ### Collections and Schemas
-- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (lowercase letters and hyphens only), `meta` (record for Browse dimensions).
-- **Pages** (`src/content/pages/`): Requires `title`. Optional: `description`, `updated`. Served at root URL (`/about`).
+- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>`), `meta` (record for Browse dimensions).
+- **Pages** (`src/content/pages/`): Requires `title`. Optional: `description`, `updated`, `lang`. Served at root URL (`/about`).
 - **Docs** (`src/content/docs/`): Requires `title`. Optional: `description`, `group`, `order`, `updated`. Served at `/docs/[slug]`.
 
 ### Slug Rules

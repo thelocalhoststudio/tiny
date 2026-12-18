@@ -19,14 +19,14 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
-const { title, description, updated } = page.data;
+const { title, description, updated, lang } = page.data;
 
 const words = page.body ? countWords(page.body) : undefined;
 const readTime = words ? readingMinutes(words) : undefined;
 ---
 
 <Base title={title} description={description} updated={updated}>
-  <article>
+  <article lang={lang}>
     <ContentHeader
       title={title}
       description={description}
