@@ -13,6 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     title: siteConfig.title,
     description: siteConfig.description,
     site: site!,
+    customData: `<language>${siteConfig.locale ?? 'en'}</language>`,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

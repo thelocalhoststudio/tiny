@@ -6,6 +6,7 @@ import { noteFileLinks, resolveFileLink, linkedIds } from '../src/plugins/satter
 import {
   countWords,
   excerpt,
+  headingSlug,
   isoDate,
   readingMinutes,
   slugify,
@@ -135,6 +136,16 @@ assert.equal(slugify('오늘은 맑음'), '오늘은-맑음');
 assert.equal(slugify('Ελληνικά Νέα'), 'ελληνικα-νεα'); // Greek accents fold like Latin ones
 console.log('✓ unicode slugify: ok');
 
+// 4.3 headingSlug matches Astro's heading ids (github-slugger)
+assert.equal(headingSlug('Headings and paragraphs'), 'headings-and-paragraphs');
+assert.equal(headingSlug('Tools & Craft'), 'tools--craft');
+assert.equal(headingSlug('Café Crème'), 'café-crème');
+assert.equal(headingSlug('A/B testing, done right!'), 'ab-testing-done-right');
+assert.equal(headingSlug('snake_case stays'), 'snake_case-stays');
+assert.equal(headingSlug('धुक्यातली वाट'), 'धुक्यातली-वाट');
+assert.equal(headingSlug('  Trimmed  '), 'trimmed');
+console.log('✓ heading slugs: ok');
+
 // 5. Contextual Browse Breadcrumbs
 import { getPostBreadcrumbs } from '../src/utils/browse.ts';
 
@@ -219,6 +230,15 @@ for (const [id, filePath, expected, why] of slugCases) {
   assert.equal(getPostSlugPath(id, filePath), expected, why);
 }
 console.log('✓ post slug paths: ok');
+
+// 6.1.1 Section hook for theme variants (data-section on the article)
+import { getPostSection } from '../src/utils/content.ts';
+assert.equal(getPostSection(`${P}/autumn-in-kyoto.md`), undefined, 'root file has no section');
+assert.equal(getPostSection(`${P}/essays/deep-work.md`), 'essays');
+assert.equal(getPostSection(`${P}/_notebook/idea.md`), 'notebook', 'underscore dropped');
+assert.equal(getPostSection(`${P}/_travels/_2011/bhuleshwar/index.md`), 'travels');
+assert.equal(getPostSection(undefined), undefined);
+console.log('✓ post section: ok');
 
 // 6.2 Per-dimension sort on browse value pages
 import { sortBrowseEntries } from '../src/utils/browse.ts';

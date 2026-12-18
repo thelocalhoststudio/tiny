@@ -98,7 +98,10 @@ function galleryItem(img: Element, id: string): Element {
         properties: {
           href: `#${id}`,
           class: 'gallery-item__link',
-          'aria-label': 'Open image in lightbox',
+          // Keep the image's own description in the link's name.
+          'aria-label': typeof img.properties?.alt === 'string' && img.properties.alt.trim()
+            ? `Open image: ${img.properties.alt.trim()}`
+            : 'Open image',
         },
         children: [{ ...img, properties: { ...img.properties, class: 'gallery-item__image' } }],
       },

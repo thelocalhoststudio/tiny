@@ -41,6 +41,24 @@ export function slugify(str?: string): string {
 }
 
 /**
+ * Heading anchor slug, matching the `id` Astro gives Markdown headings
+ * (github-slugger: lowercase, drop punctuation and symbols, spaces to
+ * hyphens; letters, marks and numbers of every script are kept as-is).
+ * Use this, not `slugify()`, for `#heading` fragments, so wikilinks like
+ * `[[Post#Tools & Craft]]` land on `#tools--craft`. Duplicate-heading
+ * suffixes (`-1`, `-2`) can't be known from the link and aren't added.
+ */
+export function headingSlug(str?: string): string {
+  if (!str) return '';
+
+  return str
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replace(/ /g, '-');
+}
+
+/**
  * Humanize a string (convert slugs/underscores to readable text)
  */
 export function humanize(content: string): string {

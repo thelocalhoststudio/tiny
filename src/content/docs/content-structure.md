@@ -46,6 +46,7 @@ meta:
 - `draft` *(optional, boolean, default: `false`)*: When set to `true`, excludes the entry from production builds and RSS feeds.
 - `tags` *(optional, array of strings)*: Taxonomy tags. Tags must contain letters only, in any script (`travel`, `road-trips`, `किल्ले`), optionally joined by hyphens, and are automatically converted to lowercase.
 - `lang` *(optional, string)*: Language of the post as a BCP 47 tag (`mr`, `en-GB`). Set on the post's `<article lang>`, so screen readers, hyphenation and fonts treat it correctly; the page itself keeps the site `locale`. Also accepted on pages.
+- `format` *(optional, string)*: Presentation hint such as `card`. Tiny renders every post the same way and only exposes the value as `data-format` on the post's `<article>`, so a theme variant can style that format from its own CSS.
 - `meta` *(optional, record of strings or string arrays)*: Extension point for custom Browse dimensions (e.g. `topic: Photography`).
 
 ## Pages and Docs Schema

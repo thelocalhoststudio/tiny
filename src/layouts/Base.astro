@@ -11,9 +11,11 @@ type Props = {
   type?: "website" | "article";
   published?: Date;
   updated?: Date;
+  /** Content language, when it differs from the site locale. */
+  lang?: string;
 };
 
-const { title, description, type, published, updated } = Astro.props;
+const { title, description, type, published, updated, lang } = Astro.props;
 const siteConfig = await getConfig();
 const skipText = siteConfig.ui?.skipToContent || "Skip to content";
 ---
@@ -27,6 +29,7 @@ const skipText = siteConfig.ui?.skipToContent || "Skip to content";
       type={type}
       published={published}
       updated={updated}
+      lang={lang}
     />
   </head>
   <body>

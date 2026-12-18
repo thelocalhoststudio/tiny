@@ -10,6 +10,7 @@ import {
   getPostStats,
   getInboundLinks,
   getAdjacentPosts,
+  getPostSection,
 } from "@/utils/content";
 import { getPostBreadcrumbs } from "@/utils/browse";
 import { getConfig } from "@/utils/config";
@@ -26,7 +27,8 @@ export async function getStaticPaths() {
 
 const { post, allPosts } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, published, updated, lang, tags = [] } = post.data;
+const { title, description, published, updated, lang, format, tags = [] } = post.data;
+const section = getPostSection(post.filePath);
 
 const siteConfig = await getConfig();
 const stats = getPostStats(post);
@@ -48,8 +50,9 @@ const tagLinks = tags.map((tag) => ({
   type="article"
   published={published}
   updated={updated}
+  lang={lang}
 >
-  <article lang={lang}>
+  <article lang={lang} data-section={section} data-format={format}>
     <ContentHeader
       title={title}
       description={description}

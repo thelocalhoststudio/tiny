@@ -79,6 +79,21 @@ export function getPostPathSegments(
 }
 
 /**
+ * The post's top-level folder under posts/, as a slug, for theme hooks
+ * (`data-section` on the article). Underscore folders count too, without
+ * the underscore: `_notebook/idea.md` -> `notebook`. Files directly in
+ * posts/ have no section (undefined).
+ */
+export function getPostSection(filePath?: string): string | undefined {
+  if (!filePath) return undefined;
+
+  const parts = filePath.replace(POSTS_PATH, '').split('/').filter(Boolean);
+  if (parts.length < 2) return undefined;
+
+  return slugify(parts[0].replace(/^_+/, '')) || undefined;
+}
+
+/**
  * Get the final slug segment from Astro content entry ID.
  */
 export function getPostSlugSegment(id: string): string {

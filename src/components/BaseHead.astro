@@ -8,9 +8,11 @@ type Props = {
   published?: Date;
   updated?: Date;
   image?: string;
+  /** Content language; falls back to the site locale. */
+  lang?: string;
 };
 
-const { title, description, type = "website", published, updated, image } = Astro.props;
+const { title, description, type = "website", published, updated, image, lang: contentLang } = Astro.props;
 const siteConfig = await getConfig();
 
 const siteTitle = siteConfig.title;
@@ -34,7 +36,7 @@ if (title) {
 const pageDescription = description ?? siteConfig.description;
 const baseOrigin = Astro.site ?? (siteConfig.seo?.siteUrl ? new URL(siteConfig.seo.siteUrl) : new URL("http://localhost:4321"));
 const canonicalURL = new URL(Astro.url.pathname, baseOrigin);
-const lang = siteConfig.locale ?? "en";
+const lang = contentLang ?? siteConfig.locale ?? "en";
 
 // Resolved OG image
 const ogImage = image || siteConfig.seo?.defaultOgImage;

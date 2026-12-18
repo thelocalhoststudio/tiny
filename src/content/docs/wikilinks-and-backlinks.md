@@ -18,6 +18,8 @@ Tiny's Markdown pipeline recognises standard Obsidian-compatible wikilinks:
 | `[[Post Title#Section Heading]]` | `/posts/post-title#section-heading` | `[[Autumn in Kyoto#Fushimi in the Mist]]` |
 | `[[#Section Heading]]` | `#section-heading` (same-page jump) | `[[#supported-wikilink-syntax]]` |
 
+Heading fragments use the same rule as the `id` Astro gives each heading (GitHub-style): punctuation is dropped and accents are kept, so `[[Post#Tools & Craft]]` links to `#tools--craft` and `[[Post#Café]]` to `#café`.
+
 ### Important: Route Scope Limitation
 
 > [!WARNING] Resolution Scope

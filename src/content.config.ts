@@ -28,6 +28,9 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     lang: z.string().optional(),
+    // Presentation hint for themes (e.g. "card"). Tiny only exposes it as
+    // data-format on the article; variants decide what it looks like.
+    format: z.string().optional(),
     tags: z
       .array(
         z.string().regex(

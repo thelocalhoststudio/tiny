@@ -128,7 +128,7 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 ## 5. Content Conventions
 
 ### Collections and Schemas
-- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>`), `meta` (record for Browse dimensions).
+- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>` and used for structured-data `inLanguage`), `format` (presentation hint, exposed as `data-format`), `meta` (record for Browse dimensions).
 - **Pages** (`src/content/pages/`): Requires `title`. Optional: `description`, `updated`, `lang`. Served at root URL (`/about`).
 - **Content location**: `src/content/` by default; the `CONTENT_DIR` env var points it elsewhere. All content paths come from `src/utils/paths.ts`, never hardcode `src/content`.
 - **Docs** (`src/content/docs/`): Requires `title`. Optional: `description`, `group`, `order`, `updated`. Served at `/docs/[slug]`.
@@ -136,6 +136,10 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 ### Slug Rules
 - Nested directories are preserved in URLs: `src/content/posts/essays/deep-work.md` &rarr; `/posts/essays/deep-work`.
 - Folders prefixed with `_` are omitted from the URL path: `src/content/posts/_notebook/idea.md` &rarr; `/posts/idea`.
+
+### Theme Hooks
+- Post `<article>` elements carry `data-section` (top-level folder under `posts/`, underscore dropped; absent for root files) and `data-format` (frontmatter `format`). Tiny itself does not style them; they exist so variants can restyle sections and formats from their own CSS without editing core files.
+- Heading fragments in wikilinks use `headingSlug()` (matches Astro's heading ids), never `slugify()`.
 
 ### Wikilink Scope Limitation
 - Wikilinks resolve **exclusively** to post routes (`/posts/<slug>`).

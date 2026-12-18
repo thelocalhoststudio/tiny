@@ -593,7 +593,11 @@ img {
   }
 
   article [data-md]::before {
+    /* Decorative: the empty alt text after "/" keeps screen readers from
+       announcing "##", "-" or "[!note]". The first line is the fallback
+       for browsers without the alt syntax. */
     content: attr(data-md);
+    content: attr(data-md) / "";
     position: absolute;
     right: calc(100% + 1.25rem);
     top: 0;
@@ -674,6 +678,7 @@ img {
   article h5[data-md]::before,
   article h6[data-md]::before {
     content: attr(data-md) " ";
+    content: attr(data-md) " " / "";
     position: static;
     display: inline;
     font-family: var(--font-mono);
@@ -691,6 +696,7 @@ img {
 
   article li[data-md]::before {
     content: attr(data-md) " ";
+    content: attr(data-md) " " / "";
     position: static;
     display: inline-block;
     width: 2.2ch;
@@ -1266,8 +1272,8 @@ th {
   overflow: visible;
   clip: auto;
   white-space: normal;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--background);
+  color: var(--foreground);
   border: 1px solid var(--border);
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -1668,6 +1674,26 @@ footer {
   .site-footer__link {
     transition: none;
   }
+}
+
+/* ── Scripts that must not be letter-spaced ──────────────────────────────────
+ * Tracking (positive or negative letter-spacing) breaks apart the joined
+ * clusters of Indic and other complex scripts, so it is reset wherever the
+ * content declares one of these languages (`lang` on a post or page).
+ * !important is deliberate: this is a rendering-correctness rule that must
+ * win over every component's tracking.
+ * ────────────────────────────────────────────────────────────────────────── */
+:is(:lang(mr), :lang(hi), :lang(sa), :lang(ne), :lang(kok), :lang(mai),
+    :lang(bn), :lang(as), :lang(gu), :lang(pa), :lang(or),
+    :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(si),
+    :lang(th), :lang(lo), :lang(km), :lang(my), :lang(bo),
+    :lang(ar), :lang(fa), :lang(ur)),
+:is(:lang(mr), :lang(hi), :lang(sa), :lang(ne), :lang(kok), :lang(mai),
+    :lang(bn), :lang(as), :lang(gu), :lang(pa), :lang(or),
+    :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(si),
+    :lang(th), :lang(lo), :lang(km), :lang(my), :lang(bo),
+    :lang(ar), :lang(fa), :lang(ur)) * {
+  letter-spacing: normal !important;
 }
 
 /* Legacy class fallbacks */
