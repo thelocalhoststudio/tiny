@@ -709,10 +709,28 @@ img {
     content: attr(data-md) " " / "";
     position: static;
     display: inline-block;
-    width: 2.2ch;
+    min-width: 2.2ch;
+    white-space: nowrap;
     font-family: var(--font-mono);
     font-size: 0.82em;
     color: var(--gutter-color);
+  }
+
+  /* Items whose content starts with a paragraph (footnotes, loose lists):
+     the marker gets its own column instead of sitting alone on a line. */
+  article li[data-md]:has(> p:first-child) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.5ch;
+    align-items: baseline;
+  }
+
+  article li[data-md]:has(> p:first-child) > * {
+    grid-column: 2;
+  }
+
+  article li[data-md]:has(> p:first-child) > p:first-child {
+    margin-top: 0;
   }
 
   article hr[data-md]::before,
