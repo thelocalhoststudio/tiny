@@ -29,11 +29,11 @@ const totalPosts = posts.length;
       <span class="search-shortcut-hint" aria-hidden="true">/</span>
     </div>
 
-    <div id="search-count" class="search-count">
+    <div id="search-count" class="search-count" role="status">
       {totalPosts} {totalPosts === 1 ? 'post' : 'posts'} indexed.
     </div>
 
-    <ul id="search-results" class="search-results" role="region" aria-live="polite"></ul>
+    <ul id="search-results" class="search-results" role="list"></ul>
     <div id="search-empty" class="search-empty" style="display: none;"></div>
   </div>
 </Base>
@@ -69,11 +69,16 @@ const totalPosts = posts.length;
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    // Match on the raw text and escape each piece, so a term like "amp"
+    // can't match inside an escaped entity such as &amp;.
     function highlightText(text, terms) {
       if (!terms.length) return escapeHtml(text);
       const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       const regex = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
-      return escapeHtml(text).replace(regex, '<mark>$1</mark>');
+      return text
+        .split(regex)
+        .map((part, i) => (i % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)))
+        .join('');
     }
 
     function renderResults(results, query, terms) {

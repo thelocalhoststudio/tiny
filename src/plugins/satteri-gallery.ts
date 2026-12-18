@@ -120,7 +120,10 @@ function lightboxSlide(img: Element, id: string): Element {
       properties: {
         href: '#!',
         class: 'gallery-lightbox__close-area',
-        'aria-label': 'Close lightbox',
+        // Mouse-only backdrop target; keyboard users close with the main
+        // close button or Escape, so it stays out of the tab order.
+        tabindex: '-1',
+        'aria-hidden': 'true',
       },
       children: [],
     },
@@ -155,7 +158,12 @@ function lightboxContainer(images: Element[], galleryId: string): Element {
   return {
     type: 'element',
     tagName: 'div',
-    properties: { class: 'gallery-lightbox' },
+    properties: {
+      class: 'gallery-lightbox',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': 'Image viewer',
+    },
     children: [
       {
         type: 'element',
@@ -170,7 +178,8 @@ function lightboxContainer(images: Element[], galleryId: string): Element {
       {
         type: 'element',
         tagName: 'div',
-        properties: { class: 'gallery-lightbox__track' },
+        // Focusable so the slides can be scrolled with arrow keys.
+        properties: { class: 'gallery-lightbox__track', tabindex: '0' },
         children: images.map((img, i) =>
           lightboxSlide(img, `${galleryId}-img-${i + 1}`),
         ) as ElementContent[],

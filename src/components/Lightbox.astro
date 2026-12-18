@@ -1,0 +1,53 @@
+---
+/**
+ * Keyboard support for the pure-CSS gallery lightbox (:target).
+ * Opening and closing stay CSS-only; this script only manages focus:
+ * focus moves into the viewer when it opens, Tab stays inside it,
+ * Escape closes it, and focus returns to the thumbnail afterwards.
+ * Does nothing on pages without a gallery.
+ */
+---
+
+<script is:inline>
+  (function () {
+    if (!document.querySelector('.gallery-lightbox')) return;
+    let open = null;
+    let opener = null;
+
+    function targetBox() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id && document.getElementById(id);
+      return el && el.closest('.gallery-lightbox') ? { box: el.closest('.gallery-lightbox'), id } : null;
+    }
+
+    function sync() {
+      const t = targetBox();
+      if (t) {
+        if (!open) opener = document.querySelector('a[href="#' + CSS.escape(t.id) + '"]');
+        open = t.box;
+        open.querySelector('.gallery-lightbox__close')?.focus({ preventScroll: true });
+      } else if (open) {
+        open = null;
+        opener?.focus({ preventScroll: true });
+        opener = null;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        location.hash = '!';
+      } else if (e.key === 'Tab') {
+        const items = [...open.querySelectorAll('a[href]:not([tabindex="-1"]), [tabindex="0"]')];
+        const i = items.indexOf(document.activeElement);
+        const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+        e.preventDefault();
+        items[next]?.focus();
+      }
+    });
+
+    window.addEventListener('hashchange', sync);
+    sync();
+  })();
+</script>

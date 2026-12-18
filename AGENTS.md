@@ -33,7 +33,7 @@ This document is the authoritative engineering guide for developers and AI agent
 Tiny is an editorial publishing theme for Astro inspired by Bearblog and Monoline.
 
 - **Content-First**: Interfaces prioritize reading comfort. No decorative cards, gradients, pills, or container boxes.
-- **Minimal JavaScript**: Static HTML generation by default. Client-side JS is strictly limited to theme persistence and static search filtering (vanilla JS, under 80 lines).
+- **Minimal JavaScript**: Static HTML generation by default. Client-side JS is strictly limited to theme persistence, static search filtering and lightbox keyboard focus (vanilla JS, inline, under 250 lines in total; currently about 220). Opening and closing the lightbox stays CSS-only.
 - **Build-Time Processing**: Markdown transformations, syntax gutter annotations, math rendering, wikilink resolution, and backlink graph construction happen entirely during the Astro build.
 - **Typography**: Strictly two self-hosted variable typefaces:
   - **Geist Sans**: Body text, post titles, section headings, navigation, search.
@@ -107,7 +107,7 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 2. **HAST Phase**:
    - `wikilinkResolver`: Normalizes `[[Target]]` hrefs to `/posts/<slug>`.
    - `imageAttributes`: Adds lazy loading, decoding async, and captions.
-   - `galleryGrouping`: Merges consecutive image paragraphs into `.gallery-grid` with pure CSS `:target` lightbox overlays.
+   - `galleryGrouping`: Merges consecutive image paragraphs into `.gallery-grid` with pure CSS `:target` lightbox overlays (`role="dialog"`; `Lightbox.astro` only manages focus and Escape).
    - `imageCaption`: Applies `.editorial-caption` to italicized lines following images.
    - `blockquoteAttribution`: Formats `-- Author` citations.
    - `sourceGutter`: Appends `data-md` attributes to blocks for desktop gutter rendering.

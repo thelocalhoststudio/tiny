@@ -3,6 +3,7 @@ import { getConfig } from "@/utils/config";
 import BaseHead from "@/components/BaseHead.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Lightbox from "@/components/Lightbox.astro";
 import "@/styles/global.css";
 
 type Props = {
@@ -39,5 +40,6 @@ const skipText = siteConfig.ui?.skipToContent || "Skip to content";
       <slot />
     </main>
     <Footer />
+    <Lightbox />
   </body>
 </html>

@@ -92,7 +92,8 @@ const structuredData =
 <!-- Prevent theme flashing on initial render -->
 <script is:inline define:vars={{ defaultTheme }}>
   (function () {
-    const theme = localStorage.getItem('theme') || defaultTheme;
+    let theme = defaultTheme;
+    try { theme = localStorage.getItem('theme') || defaultTheme; } catch {}
     if (theme === 'dark' || theme === 'light') {
       document.documentElement.setAttribute('data-theme', theme);
     }

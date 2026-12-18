@@ -9,7 +9,7 @@ Designed for independent writers, researchers, and builders who value clean typo
 Tiny is built around one idea: a personal publishing site should be mostly content, not chrome.
 
 - **Content-first editorial layout**: Minimal HTML and CSS, restrained design tokens, and no decorative cards, gradients, or pills.
-- **Zero unnecessary client JavaScript**: Static HTML generation by default; only client theme switching and fast search use minimal vanilla JS.
+- **Zero unnecessary client JavaScript**: Static HTML generation by default; only theme switching, fast search and lightbox keyboard focus use minimal vanilla JS.
 - **Durable Markdown authoring**: Full support for Obsidian-compatible wikilinks, native callouts, KaTeX math, and relative note links.
 - **Self-hosted variable typography**: Typeset exclusively in Geist Sans (body, headings, UI) and Geist Mono (metadata, dates, code, source gutter). Zero external CDN font requests.
 - **Metadata-driven discovery**: Configurable multi-dimensional Browse engine for tags, years, topics, and author metadata.
@@ -25,7 +25,7 @@ Tiny is built around one idea: a personal publishing site should be mostly conte
 - **Multi-Year Post Archive** — Chronological post index grouped by year with fixed date columns, horizontal year jumps, and inbound reference badges.
 - **Fast Static Search** (`/search`) — Full-text search over a static JSON index (`/search.json`) with live `<mark>` keyword highlighting and `/` keyboard shortcut.
 - **Light, Dark, and System Theme Modes** — Pure CSS variables with a zero-flash inline script and accessible header toggle.
-- **Editorial Images & Pure CSS Lightbox** — Automatic responsive CSS grid gallery grouping for consecutive images, pure CSS zero-JS modal lightbox (`:target`), and editorial captions (`*caption*`).
+- **Editorial Images & Pure CSS Lightbox** — Automatic responsive CSS grid gallery grouping for consecutive images, pure CSS modal lightbox (`:target`) with a tiny script for keyboard focus and Escape, and editorial captions (`*caption*`).
 - **Standard Feeds** — RSS feed (`/rss.xml`) and sitemap (`/sitemap-index.xml`).
 
 ## Requirements
