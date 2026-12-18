@@ -27,6 +27,10 @@ Tiny is built around one idea: a personal publishing site should be mostly conte
 - **Light, Dark, and System Theme Modes** — Each colour token is defined once with CSS `light-dark()` and the theme is set by `color-scheme`, with a zero-flash inline script and accessible header toggle. Needs a 2024-or-later browser; older ones fall back to unthemed default colours.
 - **Editorial Images & Pure CSS Lightbox** — Automatic responsive CSS grid gallery grouping for consecutive images, pure CSS modal lightbox (`:target`) with a tiny script for keyboard focus and Escape, and editorial captions (`*caption*`).
 - **Standard Feeds** — RSS feed (`/rss.xml`) and sitemap (`/sitemap-index.xml`).
+- **Content in Any Script** — Slugs, tags, browse values and wikilinks keep letters from every script (`/posts/सह्याद्रीतली-पहाट`), with an optional per-post `lang` and a `--font-script-sans` hook for fonts Geist doesn't cover.
+- **Focus Mode** — `focus: true` turns a short note into a single quiet screen: title, body, one date-and-credit line, and Newer/Older links.
+- **Custom CSS** — A `site/custom.css` next to `site/config.md` overrides any style. Tiny's own CSS sits in a cascade layer, so your rules win without `!important`.
+- **Content From Anywhere** — `CONTENT_DIR` reads content from an Obsidian vault or a separate content repository, which can build against a tagged Tiny release.
 
 ## Requirements
 
@@ -70,7 +74,7 @@ Visit `http://localhost:4321` in your browser.
 
 ## Configuration Architecture
 
-Tiny organizes configuration into clear, modular domains defined in `src/site.config.ts` and customizable in `src/content/site/config.md`:
+Tiny organizes configuration into clear, modular domains defined in `src/site.config.ts` and customizable in `src/content/site/config.md`. Styles can be overridden in `src/content/site/custom.css` (see [Custom CSS](src/content/docs/configuration.md#custom-css)):
 
 1. **Site Identity**: `title`, `description`, `locale`, `author` (name, url, avatar).
 2. **Navigation**: `headerLinks`, `footerLinks`, `socialLinks`, `footerCredits`.
@@ -89,6 +93,9 @@ Read the [Configuration Guide](src/content/docs/configuration.md) for full refer
 - **Posts** (`src/content/posts/`): Long-form articles and notes. Nested folders become URL segments (`posts/essays/deep-work.md` &rarr; `/posts/essays/deep-work`); folders prefixed with `_` are omitted from the URL.
 - **Pages** (`src/content/pages/`): Top-level static pages (`about.md`, `colophon.md`, `now.md`).
 - **Docs** (`src/content/docs/`): Grouped documentation entries (`getting-started.md`, `configuration.md`, etc.).
+- **Site** (`src/content/site/`): `config.md` for settings and an optional `custom.css` for style overrides.
+
+All of these can live outside the project: set `CONTENT_DIR` to a vault or content repository with the same folders.
 
 Example post frontmatter:
 

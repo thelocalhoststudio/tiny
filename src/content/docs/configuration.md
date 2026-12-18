@@ -9,7 +9,7 @@ order: 2
 
 Tiny 2027 separates configuration into clear, modular domains while maintaining 100% backward compatibility with existing configurations.
 
-Configuration can be set globally in `src/site.config.ts` (theme defaults) or customized in your vault note at `src/content/site/config.md`.
+Configuration can be set globally in `src/site.config.ts` (theme defaults) or customized in your vault note at `src/content/site/config.md`. Styles are overridden in `src/content/site/custom.css`; see [Custom CSS](#custom-css).
 
 ## Configuration Domains
 
