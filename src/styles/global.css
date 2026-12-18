@@ -1697,6 +1697,7 @@ article[data-focus] {
 
 article[data-focus] .content-header {
   margin-top: auto;
+  margin-bottom: 0;
 }
 
 article[data-focus] .post-pagination {
@@ -1706,7 +1707,11 @@ article[data-focus] .post-pagination {
 article[data-focus] .content-header__title {
   font-size: var(--text-2xl);
   letter-spacing: -0.015em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+article[data-focus] .content-body > :first-child {
+  margin-top: 0;
 }
 
 article[data-focus] .content-body {
