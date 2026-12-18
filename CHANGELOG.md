@@ -5,6 +5,14 @@ All notable changes to **Tiny** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Custom CSS**: a `site/custom.css` next to `site/config.md` is added to every page after Tiny's styles, read when the site builds.
+
+### Changed
+- **Cascade layer**: all of Tiny's CSS, including component styles, now lives in `@layer tiny`, so site CSS overrides it without `!important`. KaTeX's stylesheet is imported from the layout instead of from `global.css`.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added

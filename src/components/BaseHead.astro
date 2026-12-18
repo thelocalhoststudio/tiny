@@ -1,5 +1,6 @@
 ---
 import { getConfig } from "@/utils/config";
+import { loadCustomCss } from "@/utils/custom-css";
 
 type Props = {
   title?: string;
@@ -75,6 +76,8 @@ const structuredData =
         url: canonicalURL.href,
         inLanguage: lang,
       };
+
+const customCss = loadCustomCss();
 ---
 
 <meta charset="utf-8" />
@@ -147,3 +150,6 @@ const structuredData =
     src={analytics.host || "https://cloud.umami.is/script.js"}
   />
 )}
+
+{/* The site's own stylesheet (site/custom.css), after Tiny's layered styles. */}
+{customCss && <style is:inline set:html={customCss} />}

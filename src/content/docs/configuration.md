@@ -192,6 +192,34 @@ Geist covers Latin, Greek and Cyrillic. For any other script the browser falls b
 
 Geist stays first in the stack, so Latin text is unchanged; the script fonts only supply glyphs Geist doesn't have. Set the hooks on `:root`, not on a nested element, because `--font-sans` and `--font-mono` are resolved there.
 
+## Custom CSS
+
+Put a `custom.css` next to `config.md` (in `site/`, inside the content directory) and Tiny adds it to every page, after its own styles. No build step or JavaScript is involved: the file is read when the site builds.
+
+All of Tiny's CSS sits in a cascade layer named `tiny`, and `custom.css` is not in a layer, so your rules always win, whatever the selector or load order. You never need `!important`.
+
+```css
+/* site/custom.css */
+
+/* A Devanagari font for Marathi and Hindi text (Geist stays first). */
+@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&display=swap");
+:root {
+  --font-script-sans: "Mukta";
+}
+
+/* Your own accent colour, for light and dark. */
+:root {
+  --primary: light-dark(#1f5f8b, #7fb3d9);
+}
+
+/* Larger text for focus-mode notes. */
+article[data-focus] .content-body {
+  font-size: var(--text-xl);
+}
+```
+
+Keep `@import` lines at the very top of the file. Changes show up on the next build (restart `pnpm dev` while editing).
+
 ## How Configuration Merging Works
 
 - **Deep Merge on Object Domains**: Settings in `author`, `seo`, `theme`, `features`, `search`, `analytics`, and `ui` merge deeply. Overriding a single property (e.g. `theme.default: dark`) preserves all sibling defaults.

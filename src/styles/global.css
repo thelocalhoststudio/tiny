@@ -1,6 +1,10 @@
 /* ── Tiny 2027 Global Stylesheet ─────────────────────────────────────────── */
 
-@import "katex/dist/katex.min.css";
+/* Everything Tiny ships lives in the `tiny` cascade layer, so a site's own
+   site/custom.css (unlayered) overrides it without !important, whatever
+   the selector specificity or load order. */
+@layer tiny {
+
 
 /* ── Typography (Geist Sans & Geist Mono) ──────────────────────────────────── */
 @font-face {
@@ -1756,3 +1760,4 @@ article[data-focus] [data-md]:not(li)::before {
   letter-spacing: normal !important;
 }
 
+} /* @layer tiny */

@@ -20,6 +20,7 @@ const { name, url, avatar } = Astro.props;
 </div>
 
 <style>
+  @layer tiny {
   .author {
     display: flex;
     align-items: center;
@@ -65,5 +66,6 @@ const { name, url, avatar } = Astro.props;
   .author-name a:hover {
     color: var(--primary);
     text-decoration: underline;
+  }
   }
 </style>

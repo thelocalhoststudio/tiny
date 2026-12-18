@@ -131,6 +131,7 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 - **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>` and used for structured-data `inLanguage`), `format` (presentation hint, exposed as `data-format`), `focus` (boolean; focus mode, see Theme Hooks), `meta` (record for Browse dimensions).
 - **Pages** (`src/content/pages/`): Requires `title`. Optional: `description`, `updated`, `lang`. Served at root URL (`/about`).
 - **Content location**: `src/content/` by default; the `CONTENT_DIR` env var points it elsewhere. All content paths come from `src/utils/paths.ts`, never hardcode `src/content`.
+- **Custom CSS**: `site/custom.css` in the content directory is inlined after Tiny's styles by `loadCustomCss()`. All Tiny CSS, including component `<style>` blocks, must stay inside `@layer tiny { }` so site CSS overrides it without `!important`.
 - **Docs** (`src/content/docs/`): Requires `title`. Optional: `description`, `group`, `order`, `updated`. Served at `/docs/[slug]`.
 
 - **Post order**: newest first by `published` everywhere (lists, adjacent links, RSS). `updated` is displayed but never reorders posts.

@@ -61,6 +61,7 @@ const groups = docsWithHeadings.reduce<Record<string, typeof docsWithHeadings>>(
 </Base>
 
 <style>
+  @layer tiny {
   .docs-index {
     margin-top: 2rem;
   }
@@ -130,5 +131,6 @@ const groups = docsWithHeadings.reduce<Record<string, typeof docsWithHeadings>>(
 
   .docs-card__headings li a:hover {
     color: var(--primary);
+  }
   }
 </style>

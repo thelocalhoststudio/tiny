@@ -70,12 +70,16 @@ CONTENT_DIR=../my-vault pnpm dev
 
 The directory needs the same folders as `src/content/` (`posts/`, `pages/`, `site/config.md`, and `docs/` if the docs feature is on). Relative paths resolve from the project root. Symlinked directories work too.
 
-A typical split-repository build step on a host:
+### Building a Content Repository Against a Tiny Release
+
+To keep your content in its own repository and pick up Tiny only when you choose, connect the host (Cloudflare Pages, Netlify) to the **content** repository and let its build step fetch a tagged Tiny release:
 
 ```sh
-git clone --depth 1 https://github.com/you/your-content.git content \
-  && CONTENT_DIR=content pnpm build
+git clone --depth 1 --branch v0.4.0 https://github.com/thelocalhoststudio/tiny .tiny \
+  && cd .tiny && pnpm install --frozen-lockfile && CONTENT_DIR=.. pnpm build
 ```
+
+Set the output directory to `.tiny/dist`. A push to the content repository publishes; Tiny changes reach your site only when you change the tag. Put your `site/config.md` and `site/custom.css` in the content repository too.
 
 ## Deployment Platforms
 

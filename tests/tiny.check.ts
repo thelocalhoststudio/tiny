@@ -248,6 +248,18 @@ assert.deepEqual(getPostView({ focus: true }), { focus: true, breadcrumbs: false
 assert.deepEqual(getPostView({ focus: true }, { toc: true, backlinks: true }).toc, false, 'focus overrides enabled features');
 console.log('✓ focus mode view: ok');
 
+// 6.1.3 site/custom.css: optional, read from the content directory
+import { loadCustomCss } from '../src/utils/custom-css.ts';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as joinPath } from 'node:path';
+const cssRoot = mkdtempSync(joinPath(tmpdir(), 'tiny-css-'));
+assert.equal(loadCustomCss(cssRoot), '', 'missing file adds nothing');
+mkdirSync(joinPath(cssRoot, 'site'));
+writeFileSync(joinPath(cssRoot, 'site', 'custom.css'), '\n:root { --primary: #0a5; }\n/* </style> */\n');
+assert.equal(loadCustomCss(cssRoot), ':root { --primary: #0a5; }\n/* <\\/style> */', 'trimmed, </style escaped');
+console.log('✓ custom css: ok');
+
 // 6.2 Per-dimension sort on browse value pages
 import { sortBrowseEntries } from '../src/utils/browse.ts';
 
