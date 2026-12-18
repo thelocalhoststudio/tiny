@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { getConfig } from '@/utils/config';
 
 type Props = {
   headings?: MarkdownHeading[];
@@ -8,15 +9,21 @@ type Props = {
 
 const { headings = [], minHeadings = 2 } = Astro.props;
 
-// Filter for h2 and h3
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const siteConfig = await getConfig();
+const ui = siteConfig.ui ?? {};
+
+// h2 and h3 only. The footnotes section adds its own heading
+// (id "footnote-label"), which isn't part of the post's outline.
+const tocHeadings = headings.filter(
+  (h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label',
+);
 ---
 
 {tocHeadings.length >= minHeadings && (
-  <nav class="toc" aria-label="Table of Contents">
+  <nav class="toc" aria-label={ui.tableOfContents || "Table of Contents"}>
     <details open>
-      <summary>Contents</summary>
-      <ul>
+      <summary>{ui.contents || "Contents"}</summary>
+      <ul role="list">
         {tocHeadings.map((heading) => (
           <li class={`toc-depth-${heading.depth}`}>
             <a href={`#${heading.slug}`}>{heading.text}</a>

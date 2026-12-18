@@ -22,8 +22,8 @@ const hasSocialLinks = socialLinks.length > 0;
     {(hasFooterLinks || hasSocialLinks) && (
       <div class="site-footer__navigation">
         {hasFooterLinks && (
-          <nav class="site-footer__nav" aria-label="Footer navigation">
-            <ul class="site-footer__list">
+          <nav class="site-footer__nav" aria-label={siteConfig.ui?.footerNavigation || "Footer navigation"}>
+            <ul class="site-footer__list" role="list">
               {footerLinks.map((link) => (
                 <li class="site-footer__item">
                   <a href={link.url} class="site-footer__link">
@@ -36,8 +36,8 @@ const hasSocialLinks = socialLinks.length > 0;
         )}
 
         {hasSocialLinks && (
-          <nav class="site-footer__social" aria-label="External links">
-            <ul class="site-footer__list site-footer__list--social">
+          <nav class="site-footer__social" aria-label={siteConfig.ui?.externalLinks || "External links"}>
+            <ul class="site-footer__list site-footer__list--social" role="list">
               {socialLinks.map((link) => (
                 <li class="site-footer__item">
                   <a

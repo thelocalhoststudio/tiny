@@ -1,6 +1,7 @@
 ---
 import type { BreadcrumbLevel } from "@/utils/browse";
 import { formatDate } from "@/utils/text";
+import { getConfig } from "@/utils/config";
 
 type Props = {
   title: string;
@@ -29,11 +30,13 @@ const {
   backLabel,
   breadcrumbs = [],
 } = Astro.props;
+
+const ui = (await getConfig()).ui ?? {};
 ---
 
 <header class="content-header">
   {breadcrumbs.length > 0 ? (
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label={ui.breadcrumb || "Breadcrumb"}>
       <ol class="breadcrumb__list">
         {breadcrumbs.map((level, idx) => (
           <>

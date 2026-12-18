@@ -28,18 +28,15 @@ function isVisiblePost(post: Post): boolean {
   return !isDraft && !isFuturePost;
 }
 
+/**
+ * Newest first by `published`. Lists show the published date, so sorting
+ * by it keeps the visible order and the dates in agreement; an `updated`
+ * date no longer moves an older post above newer ones.
+ */
 function sortPosts(posts: Post[]): Post[] {
-  return posts.sort((a, b) => {
-    const aDate = new Date(
-      a.data.updated ?? a.data.published,
-    ).getTime();
-
-    const bDate = new Date(
-      b.data.updated ?? b.data.published,
-    ).getTime();
-
-    return bDate - aDate;
-  });
+  return posts.sort(
+    (a, b) => new Date(b.data.published).getTime() - new Date(a.data.published).getTime(),
+  );
 }
 
 export async function getAllPosts(): Promise<Post[]> {

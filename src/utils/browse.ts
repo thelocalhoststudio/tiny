@@ -159,7 +159,9 @@ export function getPostBreadcrumbs(
 
   if (!rootSegment) {
     const postsLink = activeConfig?.headerLinks?.find((l) => l.url === "/posts");
-    const label = postsLink
+    const label = activeConfig?.ui?.breadcrumbRoot
+      ? activeConfig.ui.breadcrumbRoot
+      : postsLink
       ? postsLink.label.toLowerCase() === "blog"
         ? "notes"
         : postsLink.label.toLowerCase()

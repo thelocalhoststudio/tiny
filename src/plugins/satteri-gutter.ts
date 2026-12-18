@@ -76,8 +76,15 @@ export const markerFor = (el: El, at: number, parent?: Parent, grandparent?: El)
 export const sourceGutter = {
   name: 'tiny-source-gutter',
   element: {
-    filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr', 'pre', 'li', 'table', 'p', 'aside'],
+    filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr', 'pre', 'ul', 'ol', 'li', 'table', 'p', 'aside'],
     visit(node: any, ctx: any) {
+      // The mobile gutter replaces list bullets (list-style: none), and
+      // Safari/VoiceOver then stops announcing the list. role="list" keeps it.
+      if (node.tagName === 'ul' || node.tagName === 'ol') {
+        ctx.setProperty(node, 'role', 'list');
+        return;
+      }
+
       // Tables scroll within a wrapper for mobile/overflow responsiveness.
       // Semantics are preserved and the marker hangs on the non-scrolling outer block.
       if (node.tagName === 'table') {

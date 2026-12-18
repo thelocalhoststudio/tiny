@@ -87,7 +87,7 @@ const tagLinks = tags.map((tag) => ({
     )}
 
     {(prev || next) && (
-      <nav class="post-pagination" aria-label="Adjacent Posts">
+      <nav class="post-pagination" aria-label={siteConfig.ui?.adjacentPosts || "Adjacent Posts"}>
         {prev ? (
           <div class="post-pagination__prev">
             <span class="post-pagination__label">{siteConfig.ui?.newer ? `← ${siteConfig.ui.newer}` : "← Previous"}</span>

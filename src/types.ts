@@ -96,7 +96,16 @@ export interface UiTextConfig {
   notFound?: string;
   backHome?: string;
   tableOfContents?: string;
+  /** Visible summary text of the table of contents. */
+  contents?: string;
   inboundReferences?: string;
+  mainNavigation?: string;
+  footerNavigation?: string;
+  externalLinks?: string;
+  breadcrumb?: string;
+  /** First breadcrumb segment for posts; defaults to the Blog link label ("notes" for "Blog"). */
+  breadcrumbRoot?: string;
+  adjacentPosts?: string;
   writing?: string;
   allPosts?: string;
 }

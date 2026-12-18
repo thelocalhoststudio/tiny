@@ -44,11 +44,15 @@ if (!searchAllowed) {
   </div>
 
   {links.length > 0 && (
-    <nav class="site-header__nav" aria-label="Main Navigation">
+    <nav class="site-header__nav" aria-label={siteConfig.ui?.mainNavigation || "Main Navigation"}>
       {links.map((link) => {
         const isActive = pathname === link.url || (link.url !== '/' && pathname.startsWith(link.url));
         return (
-          <a href={link.url} class={isActive ? "active" : undefined}>
+          <a
+            href={link.url}
+            class={isActive ? "active" : undefined}
+            aria-current={pathname === link.url || pathname === `${link.url}/` ? "page" : isActive ? "true" : undefined}
+          >
             {link.label}
           </a>
         );

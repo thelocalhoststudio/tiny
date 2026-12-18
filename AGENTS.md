@@ -133,6 +133,9 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 - **Content location**: `src/content/` by default; the `CONTENT_DIR` env var points it elsewhere. All content paths come from `src/utils/paths.ts`, never hardcode `src/content`.
 - **Docs** (`src/content/docs/`): Requires `title`. Optional: `description`, `group`, `order`, `updated`. Served at `/docs/[slug]`.
 
+- **Post order**: newest first by `published` everywhere (lists, adjacent links, RSS). `updated` is displayed but never reorders posts.
+- **UI text**: every visible or screen-reader label comes from `ui` config with an English fallback; don't hardcode new strings.
+
 ### Slug Rules
 - Nested directories are preserved in URLs: `src/content/posts/essays/deep-work.md` &rarr; `/posts/essays/deep-work`.
 - Folders prefixed with `_` are omitted from the URL path: `src/content/posts/_notebook/idea.md` &rarr; `/posts/idea`.

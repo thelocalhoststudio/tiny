@@ -165,8 +165,15 @@ ui:
   search: Search
   notFound: Page not found
   backHome: Go back home
-  tableOfContents: Table of Contents
+  tableOfContents: Table of Contents   # screen-reader name of the contents block
+  contents: Contents                   # its visible heading
   inboundReferences: Inbound References
+  mainNavigation: Main Navigation      # screen-reader names of navigation regions
+  footerNavigation: Footer navigation
+  externalLinks: External links
+  breadcrumb: Breadcrumb
+  adjacentPosts: Adjacent Posts
+  # breadcrumbRoot: notes              # first breadcrumb segment on posts
   writing: Writing
   allPosts: All posts
 ```
