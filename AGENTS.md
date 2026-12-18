@@ -160,5 +160,5 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 6. **Preserve existing wikilink and backlink behaviour**: Maintain bidirectional link extraction through `linkedIds()` and `getInboundLinks()`.
 7. **Prefer build-time processing over client-side JavaScript**: Precompute everything during static compilation.
 8. **Do not introduce a frontend framework or unnecessary runtime dependencies**: Keep the output 100% static HTML and CSS.
-9. **Reuse existing design tokens and components**: Adhere to the Geist typography rules and CSS variables in `global.css`.
+9. **Reuse existing design tokens and components**: Adhere to the Geist typography rules and CSS variables in `global.css`. Colours are `light-dark()` tokens (never add per-theme blocks); font sizes use the `--text-*` scale (never a new rem value).
 10. **Add or update tests when changing content processing or routing behaviour**: Keep `tests/tiny.check.ts` passing at all times.
