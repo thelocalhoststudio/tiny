@@ -2,9 +2,10 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-export const POSTS_PATH = 'src/content/posts/';
-export const PAGES_PATH = 'src/content/pages/';
-export const DOCS_PATH = 'src/content/docs/';
+import { collectionBase } from './utils/paths.ts';
+
+// Paths are configurable through CONTENT_DIR — see src/utils/paths.ts.
+export { POSTS_PATH, PAGES_PATH, DOCS_PATH } from './utils/paths.ts';
 
 function removeDupsAndLowerCase(array: string[]) {
   if (!array.length) return array;
@@ -19,7 +20,7 @@ function removeDupsAndLowerCase(array: string[]) {
 const metaSchema = z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional();
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('posts') }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -41,7 +42,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('pages') }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -51,7 +52,7 @@ const pages = defineCollection({
 });
 
 const docs = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('docs') }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -62,7 +63,7 @@ const docs = defineCollection({
 });
 
 const siteConfig = defineCollection({
-  loader: glob({ pattern: 'config.md', base: './src/content/site' }),
+  loader: glob({ pattern: 'config.md', base: collectionBase('site') }),
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
@@ -107,6 +108,7 @@ const siteConfig = defineCollection({
               key: z.string(),
               slug: z.string(),
               label: z.string(),
+              sort: z.enum(['asc', 'desc']).optional(),
             }),
           )
           .optional(),

@@ -13,6 +13,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { posix as pathPosix } from 'node:path';
+import { CONTENT_ROOT } from '../utils/paths.ts';
 import type { Element, ElementContent, Text as HastText } from 'hast';
 
 // ── MDAST plugin: normalize vault-absolute image paths ───────────────────────
@@ -27,9 +28,13 @@ function resolveVaultImageUrl(url: string, fileURL: URL | undefined): string {
 
   if (fileURL) {
     const filePath = fileURLToPath(fileURL).replace(/\\/g, '/');
-    const contentIndex = filePath.indexOf('/src/content/');
-    if (contentIndex !== -1) {
-      const relFromContentRoot = filePath.slice(contentIndex + '/src/content/'.length);
+    const legacyIndex = filePath.indexOf('/src/content/');
+    const relFromContentRoot = filePath.startsWith(`${CONTENT_ROOT}/`)
+      ? filePath.slice(CONTENT_ROOT.length + 1)
+      : legacyIndex !== -1
+        ? filePath.slice(legacyIndex + '/src/content/'.length)
+        : null;
+    if (relFromContentRoot !== null) {
       const collection = relFromContentRoot.split('/')[0];
       if (url.startsWith(`${collection}/`)) {
         const fileDir = pathPosix.dirname(relFromContentRoot);

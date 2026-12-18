@@ -79,6 +79,22 @@ browse:
       label: Topics
 ```
 
+Each dimension can set `sort` for the order of posts on its value pages. The default, `desc`, lists newest first like the rest of the site. `asc` lists oldest first by `published`, which suits reading-order keys such as a series:
+
+```yaml
+    - key: series
+      slug: series
+      label: Series
+      sort: asc
+```
+
+A post then joins a series through `meta`, and its place in the series follows its publish date:
+
+```yaml
+meta:
+  series: Sahyadri Forts
+```
+
 ### 4. SEO
 
 Open Graph, Twitter cards, and title templating:
@@ -154,6 +170,19 @@ ui:
   writing: Writing
   allPosts: All posts
 ```
+
+## Fonts for Other Scripts
+
+Geist covers Latin, Greek and Cyrillic. For any other script the browser falls back to a system font. To choose that font yourself, load it (for example with an `@font-face` rule) and set the script hooks on `:root`:
+
+```css
+:root {
+  --font-script-sans: "Mukta", "Noto Sans Devanagari";
+  --font-script-mono: "Noto Sans Mono";
+}
+```
+
+Geist stays first in the stack, so Latin text is unchanged; the script fonts only supply glyphs Geist doesn't have. Set the hooks on `:root`, not on a nested element, because `--font-sans` and `--font-mono` are resolved there.
 
 ## How Configuration Merging Works
 

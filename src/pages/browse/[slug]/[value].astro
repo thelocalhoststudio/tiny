@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import PostList from "@/components/PostList.astro";
 import { getAllPosts } from "@/utils/content";
-import { getBrowseValues, filterBrowseEntries, getBrowseDimensions } from "@/utils/browse";
+import { getBrowseValues, filterBrowseEntries, sortBrowseEntries, getBrowseDimensions } from "@/utils/browse";
 import { titleify } from "@/utils/text";
 
 export async function getStaticPaths() {
@@ -19,7 +19,10 @@ export async function getStaticPaths() {
 
 const { dimension, value } = Astro.props;
 const posts = await getAllPosts();
-const filtered = filterBrowseEntries(posts, dimension.key, value.slug);
+const filtered = sortBrowseEntries(
+  filterBrowseEntries(posts, dimension.key, value.slug),
+  dimension.sort,
+);
 ---
 
 <Base

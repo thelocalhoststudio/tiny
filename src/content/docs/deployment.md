@@ -60,6 +60,23 @@ SITE_URL=http://localhost:4321
 
 In production, set `SITE_URL` in your hosting platform's environment variables dashboard.
 
+### Content From Another Directory
+
+By default Tiny reads content from `src/content/`. Set the optional `CONTENT_DIR` variable to read it from elsewhere, such as an Obsidian vault on your machine or a content repository cloned during the build:
+
+```sh
+CONTENT_DIR=../my-vault pnpm dev
+```
+
+The directory needs the same folders as `src/content/` (`posts/`, `pages/`, `site/config.md`, and `docs/` if the docs feature is on). Relative paths resolve from the project root. Symlinked directories work too.
+
+A typical split-repository build step on a host:
+
+```sh
+git clone --depth 1 https://github.com/you/your-content.git content \
+  && CONTENT_DIR=content pnpm build
+```
+
 ## Deployment Platforms
 
 ### Cloudflare Pages

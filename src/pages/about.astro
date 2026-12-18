@@ -6,7 +6,7 @@ import AuthorBlock from "@/components/AuthorBlock.astro";
 import { getConfig } from "@/utils/config";
 
 const page = await getEntry("pages", "about");
-if (!page) throw new Error("Missing src/content/pages/about.md");
+if (!page) throw new Error("Missing pages/about.md in the content directory");
 
 const { Content } = await render(page);
 const siteConfig = await getConfig();

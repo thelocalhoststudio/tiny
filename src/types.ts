@@ -35,6 +35,14 @@ export interface BrowseDimension {
 
   /** URL segment. */
   slug: string;
+
+  /**
+   * Order of posts on this dimension's value pages.
+   *   desc (default): newest first, as everywhere else
+   *   asc:            oldest first by `published`, for reading order
+   *                   (e.g. a `series` key in `meta`)
+   */
+  sort?: 'asc' | 'desc';
 }
 
 export interface BrowseConfig {

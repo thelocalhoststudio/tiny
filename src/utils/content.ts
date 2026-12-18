@@ -3,8 +3,9 @@ import { slugify, countWords, readingMinutes } from './text.ts';
 import { linkedIds } from '../plugins/satteri-note-links.ts';
 import type { Post, Page } from '../types.ts';
 
-export const POSTS_PATH = 'src/content/posts/';
-export const PAGES_PATH = 'src/content/pages/';
+import { POSTS_PATH, PAGES_PATH } from './paths.ts';
+
+export { POSTS_PATH, PAGES_PATH };
 
 let postsCache: Post[] | null = null;
 let pagesCache: Page[] | null = null;

@@ -43,8 +43,14 @@
 /* ── Design Tokens & Colour Themes ─────────────────────────────────────────── */
 :root {
   --width: 680px;
-  --font-sans: 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, "SF Mono", "Cascadia Code", "Consolas", Menlo, monospace;
+  /* Script fallback hook: Geist covers Latin, Greek and Cyrillic only. Set
+     these to fonts for other scripts (e.g. "Mukta", "Noto Sans Devanagari")
+     and the browser uses them for any glyph Geist lacks. The default repeats
+     Geist so the stacks stay valid when nothing is set. */
+  --font-script-sans: 'Geist Sans';
+  --font-script-mono: 'Geist Mono';
+  --font-sans: 'Geist Sans', var(--font-script-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: 'Geist Mono', var(--font-script-mono), ui-monospace, "SF Mono", "Cascadia Code", "Consolas", Menlo, monospace;
   --font-scale: 1rem;
 
   /* Tiny Palette — Light Mode */

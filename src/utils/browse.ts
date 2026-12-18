@@ -86,6 +86,22 @@ export function getBrowseValues(
     .sort((a, b) => a.value.localeCompare(b.value));
 }
 
+/**
+ * Orders a dimension value's posts. Entries arrive newest first (the
+ * site-wide order); `sort: 'asc'` lists them oldest first by `published`,
+ * which suits series and other reading-order dimensions.
+ */
+export function sortBrowseEntries<T extends Entry>(
+  entries: T[],
+  sort: 'asc' | 'desc' = 'desc',
+): T[] {
+  if (sort !== 'asc') return entries;
+
+  return [...entries].sort(
+    (a, b) => new Date(a.data.published).getTime() - new Date(b.data.published).getTime(),
+  );
+}
+
 export function filterBrowseEntries<T extends Entry>(
   entries: T[],
   key: string,

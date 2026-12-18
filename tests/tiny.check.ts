@@ -198,6 +198,39 @@ const mockIndex = new Map<string, any[]>([
 
 assert.equal(getInboundLinksCount(mockTarget, mockIndex), 1);
 assert.equal(getInboundLinksCount({ id: 'other', filePath: 'other.md', data: { title: 'Other' } } as any, mockIndex), 0);
+
+// 6.1 Post slug paths, including nested index files.
+// Astro's glob loader sets `id` to the frontmatter `slug` when present,
+// otherwise to the path without extension and without a trailing `/index`.
+import { getPostSlugPath } from '../src/utils/content.ts';
+
+const P = 'src/content/posts';
+const slugCases: Array<[id: string, filePath: string, expected: string, why: string]> = [
+  ['autumn-in-kyoto', `${P}/autumn-in-kyoto.md`, 'autumn-in-kyoto', 'flat file'],
+  ['essays/deep-work', `${P}/essays/deep-work.md`, 'essays/deep-work', 'nested folder kept'],
+  ['_notebook/idea', `${P}/_notebook/idea.md`, 'idea', 'underscore folder hidden'],
+  ['trips/rajgad', `${P}/trips/rajgad/index.md`, 'trips/rajgad', 'index file, no slug'],
+  ['rajgad', `${P}/trips/rajgad/index.md`, 'trips/rajgad', 'index file, slug equals folder: no doubling'],
+  ['bhuleshwar', `${P}/_travels/_2011/bhuleshwar/index.md`, 'bhuleshwar', 'index file under hidden folders, slug equals folder'],
+  ['_travels/_2011/bhuleshwar', `${P}/_travels/_2011/bhuleshwar/index.md`, 'bhuleshwar', 'index file under hidden folders, no slug'],
+  ['सह्याद्रीतली-पहाट', `${P}/सह्याद्रीतली-पहाट.md`, 'सह्याद्रीतली-पहाट', 'Devanagari filename'],
+];
+for (const [id, filePath, expected, why] of slugCases) {
+  assert.equal(getPostSlugPath(id, filePath), expected, why);
+}
+console.log('✓ post slug paths: ok');
+
+// 6.2 Per-dimension sort on browse value pages
+import { sortBrowseEntries } from '../src/utils/browse.ts';
+
+const datedPost = (id: string, published: string) =>
+  ({ id, data: { title: id, published: new Date(published) } }) as any;
+const newestFirst = [datedPost('part-3', '2026-03-01'), datedPost('part-1', '2026-01-01'), datedPost('part-2', '2026-02-01')];
+assert.deepEqual(sortBrowseEntries(newestFirst).map((p: any) => p.id), ['part-3', 'part-1', 'part-2'], 'default keeps incoming order');
+assert.deepEqual(sortBrowseEntries(newestFirst, 'desc').map((p: any) => p.id), ['part-3', 'part-1', 'part-2'], 'desc keeps incoming order');
+assert.deepEqual(sortBrowseEntries(newestFirst, 'asc').map((p: any) => p.id), ['part-1', 'part-2', 'part-3'], 'asc is oldest first');
+assert.deepEqual(newestFirst.map((p: any) => p.id), ['part-3', 'part-1', 'part-2'], 'input not mutated');
+console.log('✓ browse sort: ok');
 console.log('✓ inbound links count: ok');
 
 // 7. Configuration Architecture & Merging Tests
