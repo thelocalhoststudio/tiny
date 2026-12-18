@@ -5,6 +5,44 @@ All notable changes to **Tiny** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-18
+
+### Added
+- **Content in any script**: slugs, tags, browse values and wikilinks keep letters from every script, so Marathi, Hindi, Japanese or Greek titles and tags get working URLs (`/posts/सह्याद्रीतली-पहाट`). ASCII and accented Latin slugs are unchanged.
+- **Per-post language**: optional `lang` on posts and pages, set on `<article lang>` and used for structured-data `inLanguage`. The RSS feed now declares its `<language>`.
+- **Fonts for other scripts**: `--font-script-sans` and `--font-script-mono` add fallback fonts after Geist (for example a Devanagari font) without replacing it.
+- **External content directory**: the `CONTENT_DIR` environment variable reads content from a vault or a separately cloned content repository. The default is still `src/content`.
+- **Browse sort order**: each browse dimension can set `sort: asc` to list its posts oldest first, for series and other reading-order keys kept in `meta`.
+- **Theme hooks**: post articles carry `data-section` (top-level folder) and `data-format` (new optional `format` field), so variants can restyle sections and formats from their own CSS.
+- **Configurable interface labels**: `ui` now covers the contents block, navigation regions, breadcrumb, adjacent posts and the breadcrumb root.
+- **Marathi demo post** showing Unicode URLs, tags, `lang` and a cross-language wikilink.
+- **Test workflow**: GitHub Actions runs `pnpm test` and a build on pull requests and on pushes to `main`.
+
+### Changed
+- **Post order follows `published`** everywhere (lists, adjacent links, RSS). An `updated` date is still shown but no longer moves a post above newer ones.
+- **Light-mode colours** for muted text, links and the tip, warning and abstract callouts are slightly darker, so all text meets WCAG AA 4.5:1. Dark mode is unchanged.
+- **Colour tokens** are each defined once with `light-dark()`, and the theme is chosen by `color-scheme`. Browsers from before 2024 show unthemed default colours.
+- **Font sizes** use a ten-step `--text-*` scale. No size moved by more than 0.03rem.
+- **Lightbox colours** are `--lightbox-*` tokens.
+- **Client JavaScript budget** is documented as under 250 lines in total (theme, search, lightbox focus).
+
+### Fixed
+- **Screen readers** no longer announce source-gutter markers (`##`, `-`, `[!note]`, `[^1]`).
+- **Gallery thumbnails** keep the image's alt text in their accessible name.
+- **Lightbox keyboard support**: it is a dialog, focus moves into it on open and back to the thumbnail on close, Tab stays inside, and Escape closes it. Opening and closing remain CSS-only.
+- **Theme toggle**: its accessible name includes the current mode, it is at least 24×24px, storage errors are handled, and a configured `theme.default` of light or dark can be switched back to system.
+- **Skip link** referenced undefined colour tokens and had no background.
+- **Search**: the result count is announced instead of the whole list, and highlighting no longer matches inside escaped entities such as `&amp;`.
+- **Heading links**: `[[Post#Heading]]` anchors match Astro's heading ids, so headings with `&`, `/` or accents link correctly.
+- **Table of contents** no longer lists the footnotes heading twice.
+- **Devanagari and other complex scripts** are no longer letter-spaced when `lang` is set, so letter clusters stay joined.
+- **Mobile list markers** such as `[^1]` no longer wrap, and paragraph-led list items keep their marker beside the text.
+- **List semantics** are kept in Safari and VoiceOver where bullets are hidden, and the active header link has `aria-current`.
+- **Reduced motion** is respected across the whole site.
+
+### Removed
+- Unused `.post-list__*` aliases and legacy footer classes.
+
 ## [0.1.0] - 2027-01-01
 
 ### Added
