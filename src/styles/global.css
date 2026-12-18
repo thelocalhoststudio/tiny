@@ -53,29 +53,32 @@
   --font-mono: 'Geist Mono', var(--font-script-mono), ui-monospace, "SF Mono", "Cascadia Code", "Consolas", Menlo, monospace;
   --font-scale: 1rem;
 
-  /* Tiny Palette — Light Mode */
-  --background: #f5f4ed;
-  --foreground: #141413;
-  --primary: #a94a2a;
-  --text-muted: #676660;
-  --border: #e0ded4;
-  --code-bg: #eae8dd;
-  --selection: color-mix(in srgb, var(--primary) 25%, transparent);
-  --gutter-color: #9c9a92;
+  /* Tiny Palette — each colour is light-dark(light, dark). The theme is
+     chosen by color-scheme on <html> (see below): system by default,
+     forced by data-theme="light" | "dark" from the theme toggle. Browsers
+     without light-dark() (before 2024) show unthemed default colours. */
+  --background: light-dark(#f5f4ed, #141413);
+  --foreground: light-dark(#141413, #f5f4ed);
+  --primary: light-dark(#a94a2a, #e28a6e);
+  --text-muted: light-dark(#676660, #9c9a92);
+  --border: light-dark(#e0ded4, #2b2a27);
+  --code-bg: light-dark(#eae8dd, #1e1e1c);
+  --selection: light-dark(color-mix(in srgb, var(--primary) 25%, transparent), color-mix(in srgb, var(--primary) 30%, transparent));
+  --gutter-color: light-dark(#9c9a92, #6e6d66);
 
-  /* Callout Base & Type Accents — Light Mode */
-  --callout-bg: color-mix(in srgb, var(--foreground) 3%, transparent);
+  /* Callout Base & Type Accents */
+  --callout-bg: light-dark(color-mix(in srgb, var(--foreground) 3%, transparent), color-mix(in srgb, var(--foreground) 4%, transparent));
   --callout-border: var(--border);
-  --callout-accent-note: #4f6b7a;
-  --callout-accent-info: #3b6e8c;
-  --callout-accent-tip: #3b7556;
-  --callout-accent-success: #3b7556;
-  --callout-accent-important: #a94a2a;
-  --callout-accent-warning: #935d15;
-  --callout-accent-caution: #935d15;
-  --callout-accent-danger: #b33927;
-  --callout-accent-question: #5e5a80;
-  --callout-accent-abstract: #676660;
+  --callout-accent-note: light-dark(#4f6b7a, #85a2b2);
+  --callout-accent-info: light-dark(#3b6e8c, #7aa5c2);
+  --callout-accent-tip: light-dark(#3b7556, #6eb38a);
+  --callout-accent-success: light-dark(#3b7556, #6eb38a);
+  --callout-accent-important: light-dark(#a94a2a, #e28a6e);
+  --callout-accent-warning: light-dark(#935d15, #d49b4b);
+  --callout-accent-caution: light-dark(#935d15, #d49b4b);
+  --callout-accent-danger: light-dark(#b33927, #e06d5c);
+  --callout-accent-question: light-dark(#5e5a80, #9a94c7);
+  --callout-accent-abstract: light-dark(#676660, #9c9a92);
 
   /* Lightbox — always dark, in both themes */
   --lightbox-backdrop: rgba(14, 14, 13, 0.96);
@@ -83,72 +86,6 @@
   --lightbox-text: #f5f4ed;
   --lightbox-control: rgba(255, 255, 255, 0.15);
   --lightbox-control-hover: rgba(255, 255, 255, 0.25);
-}
-
-/* System dark preference when not explicitly set to light */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #141413;
-    --foreground: #f5f4ed;
-    --primary: #e28a6e;
-    --text-muted: #9c9a92;
-    --border: #2b2a27;
-    --code-bg: #1e1e1c;
-    --selection: color-mix(in srgb, var(--primary) 30%, transparent);
-    --gutter-color: #6e6d66;
-
-    /* Callout Base & Type Accents — Dark Mode */
-    --callout-bg: color-mix(in srgb, var(--foreground) 4%, transparent);
-    --callout-border: var(--border);
-    --callout-accent-note: #85a2b2;
-    --callout-accent-info: #7aa5c2;
-    --callout-accent-tip: #6eb38a;
-    --callout-accent-success: #6eb38a;
-    --callout-accent-important: #e28a6e;
-    --callout-accent-warning: #d49b4b;
-    --callout-accent-caution: #d49b4b;
-    --callout-accent-danger: #e06d5c;
-    --callout-accent-question: #9a94c7;
-    --callout-accent-abstract: #9c9a92;
-  }
-}
-
-/* Explicit Dark Theme */
-:root[data-theme="dark"] {
-  --background: #141413;
-  --foreground: #f5f4ed;
-  --primary: #e28a6e;
-  --text-muted: #9c9a92;
-  --border: #2b2a27;
-  --code-bg: #1e1e1c;
-  --selection: color-mix(in srgb, var(--primary) 30%, transparent);
-  --gutter-color: #6e6d66;
-
-  /* Callout Base & Type Accents — Dark Mode */
-  --callout-bg: color-mix(in srgb, var(--foreground) 4%, transparent);
-  --callout-border: var(--border);
-  --callout-accent-note: #85a2b2;
-  --callout-accent-info: #7aa5c2;
-  --callout-accent-tip: #6eb38a;
-  --callout-accent-success: #6eb38a;
-  --callout-accent-important: #e28a6e;
-  --callout-accent-warning: #d49b4b;
-  --callout-accent-caution: #d49b4b;
-  --callout-accent-danger: #e06d5c;
-  --callout-accent-question: #9a94c7;
-  --callout-accent-abstract: #9c9a92;
-}
-
-/* Explicit Light Theme */
-:root[data-theme="light"] {
-  --background: #f5f4ed;
-  --foreground: #141413;
-  --primary: #a94a2a;
-  --text-muted: #676660;
-  --border: #e0ded4;
-  --code-bg: #eae8dd;
-  --selection: color-mix(in srgb, var(--primary) 25%, transparent);
-  --gutter-color: #9c9a92;
 }
 
 /* ── Base & Reset ──────────────────────────────────────────────────────────── */
