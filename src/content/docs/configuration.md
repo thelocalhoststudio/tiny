@@ -173,6 +173,7 @@ ui:
   externalLinks: External links
   breadcrumb: Breadcrumb
   adjacentPosts: Adjacent Posts
+  # focusCredit: amitkul.in           # after the date on focus-mode posts; defaults to the site's domain, "" hides it
   # breadcrumbRoot: notes              # first breadcrumb segment on posts
   writing: Writing
   allPosts: All posts

@@ -1653,6 +1653,41 @@ footer {
   }
 }
 
+/* ── Focus mode (focus: true) ─────────────────────────────────────────────────
+ * A short note with only its title, body and a date-and-credit line.
+ * Same type and colours as any post, a step larger body, fewer fields.
+ * ────────────────────────────────────────────────────────────────────────── */
+article[data-focus] .content-header {
+  padding-top: 1.5rem;
+}
+
+article[data-focus] .content-header__title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.015em;
+  margin-bottom: 1.25rem;
+}
+
+article[data-focus] .content-body {
+  font-size: var(--text-lg);
+}
+
+/* No source-gutter markers except list bullets, which stand in for the
+   list markers the gutter hides. */
+article[data-focus] [data-md]:not(li)::before {
+  content: none;
+}
+
+.focus-meta {
+  margin: 1.5rem 0 2.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.focus-meta .meta-separator {
+  margin: 0 0.5ch;
+}
+
 /* ── Scripts that must not be letter-spaced ──────────────────────────────────
  * Tracking (positive or negative letter-spacing) breaks apart the joined
  * clusters of Indic and other complex scripts, so it is reset wherever the

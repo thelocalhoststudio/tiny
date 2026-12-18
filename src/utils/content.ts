@@ -75,6 +75,39 @@ export function getPostPathSegments(
     .map((s) => slugify(s));
 }
 
+/** Word count past which a focus-mode post probably wants the normal layout. */
+export const FOCUS_WORD_LIMIT = 150;
+
+export type PostView = {
+  focus: boolean;
+  breadcrumbs: boolean;
+  stats: boolean;
+  tags: boolean;
+  toc: boolean;
+  backlinks: boolean;
+};
+
+/**
+ * Which parts a post page shows. Focus mode (`focus: true`) keeps only the
+ * title, the body, one date-and-credit line and the adjacent links, so a
+ * short note reads, and screenshots, cleanly. Features switched off in
+ * config stay off either way.
+ */
+export function getPostView(
+  data: { focus?: boolean },
+  features: { toc?: boolean; backlinks?: boolean } = {},
+): PostView {
+  const focus = data.focus === true;
+  return {
+    focus,
+    breadcrumbs: !focus,
+    stats: !focus,
+    tags: !focus,
+    toc: !focus && features.toc !== false,
+    backlinks: !focus && features.backlinks !== false,
+  };
+}
+
 /**
  * The post's top-level folder under posts/, as a slug, for theme hooks
  * (`data-section` on the article). Underscore folders count too, without

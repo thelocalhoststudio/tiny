@@ -47,6 +47,7 @@ meta:
 - `tags` *(optional, array of strings)*: Taxonomy tags. Tags must contain letters only, in any script (`travel`, `road-trips`, `किल्ले`), optionally joined by hyphens, and are automatically converted to lowercase.
 - `lang` *(optional, string)*: Language of the post as a BCP 47 tag (`mr`, `en-GB`). Set on the post's `<article lang>`, so screen readers, hyphenation and fonts treat it correctly; the page itself keeps the site `locale`. Also accepted on pages.
 - `format` *(optional, string)*: Presentation hint such as `card`. Tiny renders every post the same way and only exposes the value as `data-format` on the post's `<article>`, so a theme variant can style that format from its own CSS.
+- `focus` *(optional, boolean, default `false`)*: Focus mode for short notes. The post page shows only the title, the body at a slightly larger size, one line with the date and a credit (the site's domain, or `ui.focusCredit`), and the Newer/Older links. Breadcrumbs, reading time, word count, tags, the table of contents and backlinks are left out, so the note reads, and screenshots, cleanly. Lists, browse pages, search and RSS treat it like any other post. The build warns when a focus post runs past about 150 words.
 - `meta` *(optional, record of strings or string arrays)*: Extension point for custom Browse dimensions (e.g. `topic: Photography`).
 
 ## Pages and Docs Schema

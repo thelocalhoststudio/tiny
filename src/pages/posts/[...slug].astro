@@ -11,10 +11,12 @@ import {
   getInboundLinks,
   getAdjacentPosts,
   getPostSection,
+  getPostView,
+  FOCUS_WORD_LIMIT,
 } from "@/utils/content";
 import { getPostBreadcrumbs } from "@/utils/browse";
 import { getConfig } from "@/utils/config";
-import { slugify } from "@/utils/text";
+import { slugify, formatDate } from "@/utils/text";
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -32,9 +34,17 @@ const section = getPostSection(post.filePath);
 
 const siteConfig = await getConfig();
 const stats = getPostStats(post);
-const showBacklinks = siteConfig.features?.backlinks !== false;
-const showToc = siteConfig.features?.toc !== false;
+const view = getPostView(post.data, siteConfig.features);
+const showBacklinks = view.backlinks;
+const showToc = view.toc;
 const inboundPosts = showBacklinks ? await getInboundLinks(post) : [];
+const focusCredit = siteConfig.ui?.focusCredit ?? Astro.site?.host ?? "";
+
+if (view.focus && stats.words > FOCUS_WORD_LIMIT) {
+  console.warn(
+    `[tiny] "${title}" is in focus mode but has ${stats.words} words (over ${FOCUS_WORD_LIMIT}); it may read better as a normal post.`,
+  );
+}
 const { prev, next } = getAdjacentPosts(post, allPosts);
 const breadcrumbs = getPostBreadcrumbs(post, siteConfig);
 
@@ -52,24 +62,42 @@ const tagLinks = tags.map((tag) => ({
   updated={updated}
   lang={lang}
 >
-  <article lang={lang} data-section={section} data-format={format}>
-    <ContentHeader
-      title={title}
-      description={description}
-      published={published}
-      updated={updated}
-      words={stats.words}
-      readingMinutes={stats.readingMinutes}
-      tags={tagLinks}
-      breadcrumbs={breadcrumbs}
-      inboundCount={showBacklinks ? inboundPosts.length : 0}
-    />
+  <article lang={lang} data-section={section} data-format={format} data-focus={view.focus ? "" : undefined}>
+    {view.focus ? (
+      <header class="content-header">
+        <h1 class="content-header__title">{title}</h1>
+      </header>
+    ) : (
+      <ContentHeader
+        title={title}
+        description={description}
+        published={published}
+        updated={updated}
+        words={stats.words}
+        readingMinutes={stats.readingMinutes}
+        tags={tagLinks}
+        breadcrumbs={breadcrumbs}
+        inboundCount={showBacklinks ? inboundPosts.length : 0}
+      />
+    )}
 
     {showToc && <TableOfContents headings={headings} />}
 
     <div class="content-body">
       <Content />
     </div>
+
+    {view.focus && (
+      <p class="focus-meta">
+        <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        {focusCredit && (
+          <>
+            <span class="meta-separator" aria-hidden="true">·</span>
+            <span>{focusCredit}</span>
+          </>
+        )}
+      </p>
+    )}
 
     {showBacklinks && inboundPosts.length > 0 && (
       <section id="inbound-references" class="inbound-links">

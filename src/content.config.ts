@@ -31,6 +31,9 @@ const posts = defineCollection({
     // Presentation hint for themes (e.g. "card"). Tiny only exposes it as
     // data-format on the article; variants decide what it looks like.
     format: z.string().optional(),
+    // Focus mode: a short note shown with only its title, body and a
+    // date-and-credit line (see getPostView in utils/content.ts).
+    focus: z.boolean().default(false),
     tags: z
       .array(
         z.string().regex(

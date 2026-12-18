@@ -106,6 +106,8 @@ export interface UiTextConfig {
   /** First breadcrumb segment for posts; defaults to the Blog link label ("notes" for "Blog"). */
   breadcrumbRoot?: string;
   adjacentPosts?: string;
+  /** Credit after the date on focus-mode posts; defaults to the site's host. Empty string hides it. */
+  focusCredit?: string;
   writing?: string;
   allPosts?: string;
 }

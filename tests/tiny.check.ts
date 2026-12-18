@@ -240,6 +240,14 @@ assert.equal(getPostSection(`${P}/_travels/_2011/bhuleshwar/index.md`), 'travels
 assert.equal(getPostSection(undefined), undefined);
 console.log('✓ post section: ok');
 
+// 6.1.2 Focus mode keeps only title, body, date line and adjacent links
+import { getPostView } from '../src/utils/content.ts';
+assert.deepEqual(getPostView({}), { focus: false, breadcrumbs: true, stats: true, tags: true, toc: true, backlinks: true });
+assert.deepEqual(getPostView({ focus: false }, { toc: false }), { focus: false, breadcrumbs: true, stats: true, tags: true, toc: false, backlinks: true });
+assert.deepEqual(getPostView({ focus: true }), { focus: true, breadcrumbs: false, stats: false, tags: false, toc: false, backlinks: false });
+assert.deepEqual(getPostView({ focus: true }, { toc: true, backlinks: true }).toc, false, 'focus overrides enabled features');
+console.log('✓ focus mode view: ok');
+
 // 6.2 Per-dimension sort on browse value pages
 import { sortBrowseEntries } from '../src/utils/browse.ts';
 
