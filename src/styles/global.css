@@ -52,6 +52,8 @@
   --font-sans: 'Geist Sans', var(--font-script-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-mono: 'Geist Mono', var(--font-script-mono), ui-monospace, "SF Mono", "Cascadia Code", "Consolas", Menlo, monospace;
   --font-scale: 1rem;
+  /* Space above the header: roomy on desktop, tight on phones. */
+  --page-pad-top: 3.5rem;
 
   /* Type scale. Sizes are rem so they follow the reader's settings;
      em sizes elsewhere (inline code, footnote markers) stay relative on purpose. */
@@ -136,7 +138,7 @@ body {
   color: var(--foreground);
   background-color: var(--background);
   margin: 0;
-  padding: 3.5rem 1.5rem 5rem;
+  padding: var(--page-pad-top) 1.5rem 5rem;
   max-width: calc(var(--width) + 8rem);
   margin-left: auto;
   margin-right: auto;
@@ -627,8 +629,12 @@ img {
 
 /* ── Markdown Source Gutter (Mobile) ───────────────────────────────────────── */
 @media (max-width: 768px) {
+  :root {
+    --page-pad-top: 1.25rem;
+  }
+
   body {
-    padding: 2rem 1.25rem 4rem;
+    padding: var(--page-pad-top) 1.25rem 4rem;
   }
 
   article h1[data-md]::before,
@@ -1657,8 +1663,36 @@ footer {
  * A short note with only its title, body and a date-and-credit line.
  * Same type and colours as any post, a step larger body, fewer fields.
  * ────────────────────────────────────────────────────────────────────────── */
+/* Header plus note fill exactly one screen (the body's top padding is
+   outside it), the note sits in the middle, Newer/Older sit at the bottom
+   edge, and the footer starts below the fold. */
+.focus-screen {
+  min-height: calc(100svh - var(--page-pad-top));
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-screen main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+article[data-focus] {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 article[data-focus] .content-header {
-  padding-top: 1.5rem;
+  margin-top: auto;
+}
+
+article[data-focus] .post-pagination {
+  margin-bottom: 1.5rem;
 }
 
 article[data-focus] .content-header__title {
@@ -1678,7 +1712,8 @@ article[data-focus] [data-md]:not(li)::before {
 }
 
 .focus-meta {
-  margin: 1.5rem 0 2.5rem;
+  margin: 1.5rem 0 auto;
+  padding-bottom: 3rem;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-muted);

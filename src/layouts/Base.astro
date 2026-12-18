@@ -14,9 +14,11 @@ type Props = {
   updated?: Date;
   /** Content language, when it differs from the site locale. */
   lang?: string;
+  /** Focus mode: header and content fill one screen; the footer starts below it. */
+  focus?: boolean;
 };
 
-const { title, description, type, published, updated, lang } = Astro.props;
+const { title, description, type, published, updated, lang, focus = false } = Astro.props;
 const siteConfig = await getConfig();
 const skipText = siteConfig.ui?.skipToContent || "Skip to content";
 ---
@@ -35,10 +37,12 @@ const skipText = siteConfig.ui?.skipToContent || "Skip to content";
   </head>
   <body>
     <a href="#main-content" class="sr-only skip-to-content">{skipText}</a>
-    <Header />
-    <main id="main-content">
-      <slot />
-    </main>
+    <div class:list={[{ "focus-screen": focus }]}>
+      <Header />
+      <main id="main-content">
+        <slot />
+      </main>
+    </div>
     <Footer />
     <Lightbox />
   </body>
