@@ -18,6 +18,21 @@ export function isoDate(date: Date): string {
 }
 
 /**
+ * Turns a frontmatter `meta` value into the text Browse works with.
+ * Obsidian's Number, Checkbox and Date properties arrive as numbers,
+ * booleans and Dates once YAML is parsed: numbers keep their written
+ * form, booleans become `true`/`false`, and dates become `YYYY-MM-DD`
+ * (with the time kept when it isn't midnight UTC).
+ */
+export function metaText(value: string | number | boolean | Date): string {
+  if (value instanceof Date) {
+    const iso = value.toISOString();
+    return iso.endsWith('T00:00:00.000Z') ? iso.slice(0, 10) : iso.replace('.000Z', 'Z');
+  }
+  return String(value);
+}
+
+/**
  * URL-safe slug that keeps letters from any script.
  *
  * Latin diacritics are folded (`Café` → `cafe`), so ASCII and accented

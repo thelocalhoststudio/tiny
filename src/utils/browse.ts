@@ -83,7 +83,8 @@ export function getBrowseValues(
       slug: slugify(value),
       count,
     }))
-    .sort((a, b) => a.value.localeCompare(b.value));
+    // Numeric collation, so 2 sorts before 10 and "Day 9" before "Day 10".
+    .sort((a, b) => a.value.localeCompare(b.value, undefined, { numeric: true }));
 }
 
 /**

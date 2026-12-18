@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 import { collectionBase } from './utils/paths.ts';
+import { metaText } from './utils/text.ts';
 
 // Paths are configurable through CONTENT_DIR — see src/utils/paths.ts.
 export { POSTS_PATH, PAGES_PATH, DOCS_PATH } from './utils/paths.ts';
@@ -16,8 +17,14 @@ function removeDupsAndLowerCase(array: string[]) {
 
 // Author-defined extension point — Template assigns no meaning to any key
 // inside `meta`. See site/config.md's `browse.dimensions` for how a key
-// becomes a browsable dimension.
-const metaSchema = z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional();
+// becomes a browsable dimension. Values may be text, numbers, true/false or
+// dates (or lists of them) and are stored as text; nested objects are refused.
+const metaScalar = z
+  .union([z.string(), z.number(), z.boolean(), z.date()])
+  .transform(metaText);
+const metaSchema = z
+  .record(z.string(), z.union([metaScalar, z.array(metaScalar)]))
+  .optional();
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('posts') }),

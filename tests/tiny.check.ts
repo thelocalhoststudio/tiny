@@ -8,6 +8,7 @@ import {
   excerpt,
   headingSlug,
   isoDate,
+  metaText,
   readingMinutes,
   slugify,
 } from '../src/utils/text.ts';
@@ -271,6 +272,33 @@ assert.deepEqual(sortBrowseEntries(newestFirst, 'desc').map((p: any) => p.id), [
 assert.deepEqual(sortBrowseEntries(newestFirst, 'asc').map((p: any) => p.id), ['part-1', 'part-2', 'part-3'], 'asc is oldest first');
 assert.deepEqual(newestFirst.map((p: any) => p.id), ['part-3', 'part-1', 'part-2'], 'input not mutated');
 console.log('✓ browse sort: ok');
+
+// Meta values: numbers, booleans and dates become text; values sort numerically
+import { getBrowseValues } from '../src/utils/browse.ts';
+
+assert.equal(metaText('Sahyadri'), 'Sahyadri');
+assert.equal(metaText(3), '3');
+assert.equal(metaText(2.5), '2.5');
+assert.equal(metaText(true), 'true');
+assert.equal(metaText(false), 'false');
+assert.equal(metaText(new Date('2022-11-21')), '2022-11-21');
+assert.equal(metaText(new Date('2022-11-21T08:30:00Z')), '2022-11-21T08:30:00Z');
+
+const partPosts = [10, 2, 1, 2].map((part, i) => ({
+  id: `p${i}`,
+  data: { title: `P${i}`, published: new Date('2026-01-01'), tags: [], meta: { part: metaText(part) } },
+})) as any;
+assert.deepEqual(
+  getBrowseValues(partPosts, 'part').map((v) => [v.value, v.count]),
+  [['1', 1], ['2', 2], ['10', 1]],
+  'numeric values sort as numbers',
+);
+const dayPosts = ['Day 10', 'Day 9', 'Arrival'].map((day, i) => ({
+  id: `d${i}`,
+  data: { title: `D${i}`, published: new Date('2026-01-01'), tags: [], meta: { day } },
+})) as any;
+assert.deepEqual(getBrowseValues(dayPosts, 'day').map((v) => v.value), ['Arrival', 'Day 9', 'Day 10']);
+console.log('✓ meta values: ok');
 console.log('✓ inbound links count: ok');
 
 // 7. Configuration Architecture & Merging Tests

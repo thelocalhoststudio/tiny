@@ -48,7 +48,7 @@ meta:
 - `lang` *(optional, string)*: Language of the post as a BCP 47 tag (`mr`, `en-GB`). Set on the post's `<article lang>`, so screen readers, hyphenation and fonts treat it correctly; the page itself keeps the site `locale`. Also accepted on pages.
 - `format` *(optional, string)*: Presentation hint such as `card`. Tiny renders every post the same way and only exposes the value as `data-format` on the post's `<article>`, so a theme variant can style that format from its own CSS.
 - `focus` *(optional, boolean, default `false`)*: Focus mode for short notes. The post page shows only the title, the body at a slightly larger size, one line with the date and a credit (the site's domain, or `ui.focusCredit`), and the Newer/Older links. Breadcrumbs, reading time, word count, tags, the table of contents and backlinks are left out, so the note reads, and screenshots, cleanly. Lists, browse pages, search and RSS treat it like any other post. The build warns when a focus post runs past about 150 words.
-- `meta` *(optional, record of strings or string arrays)*: Extension point for custom Browse dimensions (e.g. `topic: Photography`).
+- `meta` *(optional, record)*: Extension point for custom Browse dimensions (e.g. `topic: Photography`). Each value is text, a number, `true`/`false` or a date, or a list of them, so Obsidian's Number, Checkbox and Date properties work unquoted. Tiny stores them as text (dates as `YYYY-MM-DD`) and sorts a dimension's values numerically where they hold numbers, so `2` comes before `10`. Nested objects aren't allowed.
 
 ## Pages and Docs Schema
 
