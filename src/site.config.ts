@@ -88,5 +88,6 @@ export const defaultConfig: UserConfig = {
     adjacentPosts: 'Adjacent Posts',
     writing: 'Writing',
     allPosts: 'All posts',
+    jumpToYear: 'Jump to year',
   },
 };

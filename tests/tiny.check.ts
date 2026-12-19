@@ -299,6 +299,23 @@ const dayPosts = ['Day 10', 'Day 9', 'Arrival'].map((day, i) => ({
 })) as any;
 assert.deepEqual(getBrowseValues(dayPosts, 'day').map((v) => v.value), ['Arrival', 'Day 9', 'Day 10']);
 console.log('✓ meta values: ok');
+
+// Year grouping keeps the incoming order (newest first, or oldest first for a series)
+import { groupPostsByYear } from '../src/utils/content.ts';
+
+const dated = (id: string, d: string) => ({ id, data: { published: new Date(d) } });
+const newest = [dated('c', '2024-03-01'), dated('b', '2024-01-05'), dated('a', '2022-07-12')];
+assert.deepEqual(
+  groupPostsByYear(newest).map(([y, ps]) => [y, ps.map((p) => p.id)]),
+  [['2024', ['c', 'b']], ['2022', ['a']]],
+);
+assert.deepEqual(
+  groupPostsByYear([...newest].reverse()).map(([y, ps]) => [y, ps.map((p) => p.id)]),
+  [['2022', ['a']], ['2024', ['b', 'c']]],
+  'oldest-first input gives oldest-first years',
+);
+assert.deepEqual(groupPostsByYear([]), []);
+console.log('✓ year grouping: ok');
 console.log('✓ inbound links count: ok');
 
 // 7. Configuration Architecture & Merging Tests

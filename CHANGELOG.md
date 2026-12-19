@@ -5,6 +5,15 @@ All notable changes to **Tiny** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-19
+
+### Changed
+- **Post lists**: every list keeps a two-column row (date beside title, tags under the title) on phones too. Before, lists with full dates stacked date, title and tags on three lines below 640px.
+- **Year grouping**: browse value pages (a tag, a category, a series) now group posts under year headings with a jump-to-year bar, like `/posts`. `PostList` takes one `groupByYear` switch for both (default on); the home page and year pages turn it off and show full dates. Series keep their reading order, so their years run oldest first.
+
+### Added
+- `ui.jumpToYear` label for the year bar.
+
 ## [0.5.1] - 2026-12-18
 
 ### Fixed

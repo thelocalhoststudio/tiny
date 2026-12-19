@@ -39,8 +39,7 @@ try {
     <h2>{siteConfig.ui?.writing || "Writing"}</h2>
     <PostList
       posts={recentPosts}
-      showYear={true}
-      showTags={true}
+      groupByYear={false}
       showInboundCounts={siteConfig.features?.backlinks !== false}
     />
 

@@ -177,6 +177,7 @@ ui:
   # breadcrumbRoot: notes              # first breadcrumb segment on posts
   writing: Writing
   allPosts: All posts
+  jumpToYear: Jump to year
 ```
 
 ## Fonts for Other Scripts

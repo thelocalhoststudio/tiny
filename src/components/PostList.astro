@@ -1,76 +1,65 @@
 ---
 import type { Post } from "@/types";
-import { getPostUrl, getInboundLinksIndex, getInboundLinksCount } from "@/utils/content";
+import PostRows from "@/components/PostRows.astro";
+import { groupPostsByYear } from "@/utils/content";
 import { getBrowseDimensions } from "@/utils/browse";
-import { formatDate, formatShortDate, slugify } from "@/utils/text";
+import { getConfig } from "@/utils/config";
 
+// groupByYear (default): year headings with short dates, plus a jump-to-year
+// bar when the posts span more than one year. Turn it off for short or
+// single-year lists (the home page, year pages); those show full dates.
 type Props = {
   posts: Post[];
-  showYear?: boolean;
+  groupByYear?: boolean;
   showTags?: boolean;
   showInboundCounts?: boolean;
 };
 
 const {
   posts,
-  showYear = true,
-  showTags = false,
+  groupByYear = true,
+  showTags = true,
   showInboundCounts = false,
 } = Astro.props;
 
-const inboundIndex = showInboundCounts ? await getInboundLinksIndex() : null;
-const dimensions = await getBrowseDimensions();
-const tagDimension = dimensions.find((d) =>
-  ["tags", "tag"].includes(d.key.toLowerCase()) ||
-  ["tags", "tag"].includes(d.slug.toLowerCase()),
-);
-const tagSlug = tagDimension?.slug || "tags";
+const groups = groupByYear ? groupPostsByYear(posts) : [];
 
-function getCount(post: Post): number {
-  if (!inboundIndex) return 0;
-  return getInboundLinksCount(post, inboundIndex);
-}
+const siteConfig = await getConfig();
+const dimensions = await getBrowseDimensions();
+const yearDimension = dimensions.find((d) =>
+  ["published", "year", "date"].includes(d.key.toLowerCase()) ||
+  ["years", "year"].includes(d.slug.toLowerCase()),
+);
+const yearSlug = yearDimension?.slug;
 ---
 
-<ul class:list={["post-list", { "post-list--short": !showYear }]}>
-  {posts.map((post) => {
-    const inboundCount = showInboundCounts ? getCount(post) : 0;
-    const postTags = post.data.tags ?? [];
-    const postUrl = getPostUrl(post.id, post.filePath);
-    const hasTag = showTags && postTags.length > 0;
-    const hasInbound = showInboundCounts && inboundCount > 0;
+{groupByYear ? (
+  <>
+    {groups.length > 1 && (
+      <nav class="year-nav" aria-label={siteConfig.ui?.jumpToYear || "Jump to year"}>
+        {groups.map(([year], index) => (
+          <span>
+            <a href={`#${year}`}>{year}</a>
+            {index < groups.length - 1 && <span class="meta-separator" aria-hidden="true"> · </span>}
+          </span>
+        ))}
+      </nav>
+    )}
 
-    return (
-      <li class="post-row">
-        <time datetime={post.data.published.toISOString()} class="post-row__date">
-          {showYear ? formatDate(post.data.published) : formatShortDate(post.data.published)}
-        </time>
-
-        <div class="post-row__title-wrap">
-          <a href={postUrl} class="post-row__title">
-            {post.data.title}
-          </a>
-        </div>
-
-        {(hasTag || hasInbound) && (
-          <div class="post-row__meta">
-            {hasTag && (
-              <a href={`/browse/${tagSlug}/${slugify(postTags[0])}`} class="post-row__tag">
-                #{postTags[0]}
-              </a>
-            )}
-            {hasInbound && (
-              <a
-                href={`${postUrl}#inbound-references`}
-                class="post-row__inbound"
-                title={`${inboundCount} inbound reference${inboundCount === 1 ? '' : 's'}`}
-              >
-                {inboundCount} {inboundCount === 1 ? 'link' : 'links'}
-              </a>
-            )}
-          </div>
-        )}
-      </li>
-    );
-  })}
-</ul>
+    {groups.map(([year, yearPosts]) => (
+      <section class="posts-year-section">
+        <h2 id={year} class="year-heading">
+          {yearSlug ? (
+            <a href={`/browse/${yearSlug}/${year}`} class="year-heading__title">{year}</a>
+          ) : (
+            <span class="year-heading__title">{year}</span>
+          )}
+          <a href={`#${year}`} class="anchor-hash" aria-label={`#${year}`}>#</a>
+        </h2>
+        <PostRows posts={yearPosts} showYear={false} showTags={showTags} showInboundCounts={showInboundCounts} />
+      </section>
+    ))}
+  </>
+) : (
+  <PostRows posts={posts} showYear={true} showTags={showTags} showInboundCounts={showInboundCounts} />
+)}

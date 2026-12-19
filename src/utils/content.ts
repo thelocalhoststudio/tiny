@@ -158,6 +158,24 @@ export function getPostUrl(
   );
 }
 
+/**
+ * Splits posts into [year, posts] groups by `published`, keeping the order
+ * the posts arrive in: newest-first lists give newest-first years, and an
+ * oldest-first series gives oldest-first years.
+ */
+export function groupPostsByYear<T extends { data: { published: Date } }>(
+  entries: T[],
+): [string, T[]][] {
+  const groups = new Map<string, T[]>();
+  for (const entry of entries) {
+    const year = String(new Date(entry.data.published).getFullYear());
+    const group = groups.get(year);
+    if (group) group.push(entry);
+    else groups.set(year, [entry]);
+  }
+  return [...groups.entries()];
+}
+
 export function getPostsGroupedByYear(
   entries: Post[],
 ): [string, Post[]][] {

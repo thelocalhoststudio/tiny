@@ -52,7 +52,7 @@ Tiny is an editorial publishing theme for Astro inspired by Bearblog and Monolin
 │   │   ├── pages/         # Top-level static pages (about, colophon, now)
 │   │   ├── docs/          # Documentation collection
 │   │   └── site/          # Vault config override (config.md)
-│   ├── components/        # Header, Footer, PostList, TableOfContents, ThemeToggle, Search
+│   ├── components/        # Header, Footer, PostList (+ PostRows), TableOfContents, ThemeToggle, Search
 │   ├── layouts/
 │   │   └── Base.astro     # Core layout wrapper with head, navigation, and theme script
 │   ├── pages/

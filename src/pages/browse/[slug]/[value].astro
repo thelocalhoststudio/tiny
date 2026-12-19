@@ -38,5 +38,6 @@ const filtered = sortBrowseEntries(
     {filtered.length} {filtered.length === 1 ? "post" : "posts"} in {dimension.label.toLowerCase()}.
   </p>
 
-  <PostList posts={filtered} showYear={true} showTags={true} />
+  {/* A year page is already one year: list it plainly. */}
+  <PostList posts={filtered} groupByYear={dimension.key !== "published"} />
 </Base>

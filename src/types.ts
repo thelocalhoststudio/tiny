@@ -110,6 +110,7 @@ export interface UiTextConfig {
   focusCredit?: string;
   writing?: string;
   allPosts?: string;
+  jumpToYear?: string;
 }
 
 /* -------------------------------------------------------------------------- */

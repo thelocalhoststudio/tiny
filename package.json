@@ -2,7 +2,7 @@
   "name": "tiny",
   "description": "A tiny publishing theme for Astro.",
   "type": "module",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "license": "MIT",
   "packageManager": "pnpm@9.10.0",
   "engines": {
