@@ -22,7 +22,7 @@ Tiny is built around one idea: a personal publishing site should be mostly conte
 - **Fast Build-Time Math** — KaTeX rendering for `$inline$` and `$$display$$` math expressions with zero client-side math script.
 - **Wikilinks, Relative Note Links & Inbound Backlinks** — `[[Post Title]]`, `[[Post Title|Alias]]`, `[[Post Title#Section]]`, and relative `./note.md` links resolved at build time; inbound references automatically indexed and displayed.
 - **Contextual Browse Breadcrumbs** — Compact, clickable breadcrumb paths above post titles (`notes / 2026 / #tag`) derived directly from configured Browse dimensions.
-- **Multi-Year Post Archive** — Chronological post index grouped by year with fixed date columns, horizontal year jumps, and inbound reference badges.
+- **Year-Grouped Lists** — `/posts` and every browse value page group posts by year, with fixed date columns, horizontal year jumps, and inbound reference badges on the archive.
 - **Fast Static Search** (`/search`) — Full-text search over a static JSON index (`/search.json`) with live `<mark>` keyword highlighting and `/` keyboard shortcut.
 - **Light, Dark, and System Theme Modes** — Each colour token is defined once with CSS `light-dark()` and the theme is set by `color-scheme`, with a zero-flash inline script and accessible header toggle. Needs a 2024-or-later browser; older ones fall back to unthemed default colours.
 - **Editorial Images & Pure CSS Lightbox** — Automatic responsive CSS grid gallery grouping for consecutive images, pure CSS modal lightbox (`:target`) with a tiny script for keyboard focus and Escape, and editorial captions (`*caption*`).

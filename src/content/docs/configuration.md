@@ -95,6 +95,8 @@ meta:
   series: Sahyadri Forts
 ```
 
+A value page (`/browse/tags/forts`, `/browse/series/sahyadri-forts`) groups its posts under year headings, with a jump-to-year bar when they span more than one year, in the same order as the list: a series runs oldest year first. Year pages (`/browse/years/2024`) and the home page's recent list are shown ungrouped, with full dates. The bar's screen-reader label is `ui.jumpToYear`.
+
 ### 4. SEO
 
 Open Graph, Twitter cards, and title templating:

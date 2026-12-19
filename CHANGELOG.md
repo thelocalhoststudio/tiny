@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `ui.jumpToYear` label for the year bar.
 
+### Docs
+- Configuration: how value pages, year pages and the home list are grouped.
+
 ## [0.5.1] - 2026-12-18
 
 ### Fixed
