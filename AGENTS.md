@@ -26,6 +26,10 @@ This document is the authoritative engineering guide for developers and AI agent
 - **Preview Build**: `pnpm preview`
 - **Test Suite**: `pnpm test` (executes `node --experimental-strip-types ./tests/tiny.check.ts`)
 
+### Releases
+
+To release, raise `version` in `package.json` and add a matching `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md` in the same pull request. When it reaches `main` and the tests pass, `.github/scripts/release.sh` creates the `vx.y.z` tag and the GitHub release. Don't tag by hand. Sites that follow releases, such as amitkul.in, may publish the new version without further review.
+
 ---
 
 ## 2. Product Philosophy & Design Principles
