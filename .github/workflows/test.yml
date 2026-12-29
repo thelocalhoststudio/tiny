@@ -29,3 +29,19 @@ jobs:
       - run: pnpm build
         env:
           SITE_URL: https://example.com
+
+  # On main, once the tests pass: if package.json has a version with no tag yet,
+  # tag this commit and publish a release with that version's CHANGELOG section.
+  release:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/release.sh
