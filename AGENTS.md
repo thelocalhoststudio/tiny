@@ -74,6 +74,8 @@ Tiny is an editorial publishing theme for Astro inspired by Bearblog and Monolin
 │   ├── utils/
 │   │   ├── config.ts      # Configuration loading and deep-merging
 │   │   ├── content.ts     # Post sorting, slug helpers, and backlink graph
+│   │   ├── content-loader.ts # Glob loader that indexes posts for wikilinks and resolves covers
+│   │   ├── post-index.ts  # Names a wikilink can use -> post URL
 │   │   ├── browse.ts      # Multi-dimensional taxonomy and contextual breadcrumbs
 │   │   └── text.ts        # Slugify, word counting, reading minutes, excerpting
 │   ├── site.config.ts     # Default configuration schema (9 domains)
@@ -105,7 +107,7 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
    - `resolveVaultImagePaths`: Rewrites vault-relative image paths.
    - `noteFileLinks`: Rewrites `./file.md` relative links to `/posts/<slug>`.
 2. **HAST Phase**:
-   - `wikilinkResolver`: Normalizes `[[Target]]` hrefs to `/posts/<slug>`.
+   - `wikilinkResolver`: Resolves `[[Target]]` to the post's real URL through the post index (`src/utils/post-index.ts`), by URL, path, file name, title or alias.
    - `imageAttributes`: Adds lazy loading, decoding async, and captions.
    - `galleryGrouping`: Merges consecutive image paragraphs into `.gallery-grid` with pure CSS `:target` lightbox overlays (`role="dialog"`; `Lightbox.astro` only manages focus and Escape).
    - `imageCaption`: Applies `.editorial-caption` to italicized lines following images.
@@ -128,7 +130,7 @@ The Markdown pipeline executes inside `@astrojs/markdown-satteri` (`astro.config
 ## 5. Content Conventions
 
 ### Collections and Schemas
-- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>` and used for structured-data `inLanguage`), `format` (presentation hint, exposed as `data-format`), `focus` (boolean; focus mode, see Theme Hooks), `meta` (record for Browse dimensions).
+- **Posts** (`src/content/posts/`): Requires `title`, `published` (`YYYY-MM-DD`). Optional: `description`, `updated`, `cover` (image shown on the post page only, never in lists; `content-loader.ts` turns vault paths and `[[wikilinks]]` into relative paths), `draft` (boolean), `tags` (letters in any script, joined by hyphens; lowercased on load), `lang` (BCP 47 tag, set on `<article lang>` and used for structured-data `inLanguage`), `format` (presentation hint, exposed as `data-format`), `focus` (boolean; focus mode, see Theme Hooks), `meta` (record for Browse dimensions).
 - **Pages** (`src/content/pages/`): Requires `title`. Optional: `description`, `updated`, `lang`. Served at root URL (`/about`).
 - **Content location**: `src/content/` by default; the `CONTENT_DIR` env var points it elsewhere. All content paths come from `src/utils/paths.ts`, never hardcode `src/content`.
 - **Custom CSS**: `site/custom.css` in the content directory is inlined after Tiny's styles by `loadCustomCss()`. All Tiny CSS, including component `<style>` blocks, must stay inside `@layer tiny { }` so site CSS overrides it without `!important`.

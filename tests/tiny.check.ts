@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { markdownToHtml, type MarkdownToHtmlResult } from 'satteri';
 import { sourceGutter } from '../src/plugins/satteri-gutter.ts';
 import { math } from '../src/plugins/satteri-math.ts';
@@ -104,6 +107,74 @@ const linkedHtml = (
 assert.match(linkedHtml, /<a href="\/posts\/quick-start#setup">the guide<\/a>/);
 assert.match(linkedHtml, /<a href="https:\/\/example.com">web<\/a>/);
 console.log('✓ note links: ok');
+
+// 3.1 Wikilinks name a post like Obsidian does and land on its real URL
+import { buildLookup, postSlugPath, resolvePostTarget, setPostIndex } from '../src/utils/post-index.ts';
+import { wikilinkResolver } from '../src/plugins/satteri.ts';
+import { resolveCover } from '../src/utils/content-loader.ts';
+
+assert.equal(resolvePostTarget('Not Indexed Yet'), 'not-indexed-yet', 'no index: slug of the text');
+
+const indexed = [
+  { path: '_travels/_2026/dudhwa/index.md', slug: 'dudhwa', title: 'Dudhwa National Park', aliases: ['Tiger trip'] },
+  { path: '_travels/_2011/sudhagad/index.md', slug: 'sudhagad', title: 'सुधागड - एक यादगार ट्रेक' },
+  { path: 'essays/Tools & Craft.md', title: 'On tools' },
+  { path: 'a-guide.md', slug: 'guide-2026', title: 'sudhagad' },
+];
+assert.equal(postSlugPath(indexed[0]!), 'dudhwa');
+assert.equal(postSlugPath(indexed[2]!), 'essays/tools-craft', 'same as the id from Astro');
+setPostIndex(indexed);
+for (const [target, url] of [
+  ['dudhwa', 'dudhwa'],
+  ['Dudhwa National Park', 'dudhwa'],
+  ['tiger trip', 'dudhwa'],
+  ['posts/_travels/_2026/dudhwa/index', 'dudhwa'],
+  ['_travels/_2026/dudhwa/index.md', 'dudhwa'],
+  ['सुधागड - एक यादगार ट्रेक', 'sudhagad'],
+  ['Tools & Craft', 'essays/tools-craft'],
+  ['a-guide', 'guide-2026'],
+  ['sudhagad', 'sudhagad'], // a URL beats another post's title
+  ['Someday', 'someday'],
+]) {
+  assert.equal(resolvePostTarget(target!), url, target);
+}
+assert.deepEqual(
+  [...buildLookup(indexed)],
+  [...buildLookup([...indexed].reverse())],
+  'the order files are read in does not matter',
+);
+
+const wikiHtml = (markdownToHtml('[[Dudhwa National Park#Day 1: A glimpse|the park]] and [[Someday]]', {
+  hastPlugins: [wikilinkResolver],
+  features: { wikilinks: true },
+}) as MarkdownToHtmlResult).html;
+assert.match(wikiHtml, /<a href="\/posts\/dudhwa#day-1-a-glimpse"[^>]*>the park<\/a>/);
+assert.match(wikiHtml, /href="\/posts\/someday"/);
+assert.deepEqual(linkedIds('[[Dudhwa National Park]] [[tiger trip|x]]'), ['dudhwa'], 'backlinks agree');
+setPostIndex([]);
+console.log('✓ wikilink targets: ok');
+
+// 3.2 Covers: vault syntax becomes a path relative to the post
+const coverDir = mkdtempSync(join(tmpdir(), 'tiny-cover-'));
+mkdirSync(join(coverDir, 'attachments'));
+writeFileSync(join(coverDir, 'attachments', 'a b.jpg'), '');
+writeFileSync(join(coverDir, 'beside.jpg'), '');
+const coverPost = join(coverDir, 'index.md');
+assert.equal(resolveCover('[[attachments/a b.jpg]]', coverPost), './attachments/a b.jpg');
+assert.equal(resolveCover('![[a b.jpg|600]]', coverPost), './attachments/a b.jpg');
+assert.equal(resolveCover('beside.jpg', coverPost), './beside.jpg');
+assert.equal(resolveCover('https://example.com/x.jpg', coverPost), 'https://example.com/x.jpg');
+assert.equal(resolveCover('/images/x.jpg', coverPost), '/images/x.jpg');
+assert.equal(resolveCover('', coverPost), undefined);
+assert.equal(resolveCover(undefined, coverPost), undefined);
+const warn = console.warn;
+let warned = '';
+console.warn = (message: string) => { warned = message; };
+assert.equal(resolveCover('gone.jpg', coverPost), undefined, 'a missing file is left out');
+console.warn = warn;
+assert.match(warned, /cover not found/);
+rmSync(coverDir, { recursive: true });
+console.log('✓ covers: ok');
 
 // 4. Text Utilities
 assert.equal(countWords('Two words.\n\n```\nnot these\n```\n\n[link](/x) here[^1]\n'), 4);
@@ -243,21 +314,18 @@ console.log('✓ post section: ok');
 
 // 6.1.2 Focus mode keeps only title, body, date line and adjacent links
 import { getPostView } from '../src/utils/content.ts';
-assert.deepEqual(getPostView({}), { focus: false, breadcrumbs: true, stats: true, tags: true, toc: true, backlinks: true });
-assert.deepEqual(getPostView({ focus: false }, { toc: false }), { focus: false, breadcrumbs: true, stats: true, tags: true, toc: false, backlinks: true });
-assert.deepEqual(getPostView({ focus: true }), { focus: true, breadcrumbs: false, stats: false, tags: false, toc: false, backlinks: false });
+assert.deepEqual(getPostView({}), { focus: false, cover: true, breadcrumbs: true, stats: true, tags: true, toc: true, backlinks: true });
+assert.deepEqual(getPostView({ focus: false }, { toc: false }), { focus: false, cover: true, breadcrumbs: true, stats: true, tags: true, toc: false, backlinks: true });
+assert.deepEqual(getPostView({ focus: true }), { focus: true, cover: false, breadcrumbs: false, stats: false, tags: false, toc: false, backlinks: false });
 assert.deepEqual(getPostView({ focus: true }, { toc: true, backlinks: true }).toc, false, 'focus overrides enabled features');
 console.log('✓ focus mode view: ok');
 
 // 6.1.3 site/custom.css: optional, read from the content directory
 import { loadCustomCss } from '../src/utils/custom-css.ts';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join as joinPath } from 'node:path';
-const cssRoot = mkdtempSync(joinPath(tmpdir(), 'tiny-css-'));
+const cssRoot = mkdtempSync(join(tmpdir(), 'tiny-css-'));
 assert.equal(loadCustomCss(cssRoot), '', 'missing file adds nothing');
-mkdirSync(joinPath(cssRoot, 'site'));
-writeFileSync(joinPath(cssRoot, 'site', 'custom.css'), '\n:root { --primary: #0a5; }\n/* </style> */\n');
+mkdirSync(join(cssRoot, 'site'));
+writeFileSync(join(cssRoot, 'site', 'custom.css'), '\n:root { --primary: #0a5; }\n/* </style> */\n');
 assert.equal(loadCustomCss(cssRoot), ':root { --primary: #0a5; }\n/* <\\/style> */', 'trimmed, </style escaped');
 console.log('✓ custom css: ok');
 

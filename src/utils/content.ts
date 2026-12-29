@@ -80,6 +80,7 @@ export const FOCUS_WORD_LIMIT = 150;
 
 export type PostView = {
   focus: boolean;
+  cover: boolean;
   breadcrumbs: boolean;
   stats: boolean;
   tags: boolean;
@@ -100,6 +101,7 @@ export function getPostView(
   const focus = data.focus === true;
   return {
     focus,
+    cover: !focus,
     breadcrumbs: !focus,
     stats: !focus,
     tags: !focus,

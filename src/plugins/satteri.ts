@@ -6,7 +6,8 @@
  * obsidianTextFormatting — ==highlights==, ++underlines++, and %%comments%%.
  * blockquoteAttribution  — styles em-dash attributions in blockquotes.
  */
-import { slugify, headingSlug } from '../utils/text.ts';
+import { headingSlug } from '../utils/text.ts';
+import { resolvePostTarget } from '../utils/post-index.ts';
 
 // ── HAST plugin: resolve wikilink hrefs ──────────────────────────────────────
 export const wikilinkResolver = {
@@ -38,7 +39,7 @@ export const wikilinkResolver = {
       const hashIndex = decoded.indexOf('#');
       const page = hashIndex === -1 ? decoded : decoded.slice(0, hashIndex);
       const heading = hashIndex === -1 ? '' : decoded.slice(hashIndex + 1);
-      const slug = slugify(page);
+      const slug = resolvePostTarget(page);
       const anchor = heading ? `#${headingSlug(heading)}` : '';
 
       ctx.setProperty(node, 'href', `/posts/${slug}${anchor}`);

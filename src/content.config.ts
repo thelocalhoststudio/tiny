@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+import { contentLoader } from './utils/content-loader.ts';
 import { collectionBase } from './utils/paths.ts';
 import { metaText } from './utils/text.ts';
 
@@ -27,12 +28,15 @@ const metaSchema = z
   .optional();
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('posts') }),
-  schema: z.object({
+  loader: contentLoader('posts'),
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string().optional(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // Shown on the post's own page only, never in lists. The loader has
+    // already turned vault paths and [[wikilinks]] into relative paths.
+    cover: z.union([z.string().regex(/^(https?:\/\/|\/)/i), image()]).optional(),
     draft: z.boolean().default(false),
     lang: z.string().optional(),
     // Presentation hint for themes (e.g. "card"). Tiny only exposes it as
@@ -55,7 +59,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('pages') }),
+  loader: contentLoader('pages'),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -65,7 +69,7 @@ const pages = defineCollection({
 });
 
 const docs = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: collectionBase('docs') }),
+  loader: contentLoader('docs'),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
