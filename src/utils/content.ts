@@ -1,3 +1,4 @@
+import { dirname, resolve } from 'node:path';
 import { getAssetPath } from './url.ts';
 import { slugify, countWords, readingMinutes } from './text.ts';
 import { linkedIds } from '../plugins/satteri-note-links.ts';
@@ -108,6 +109,28 @@ export function getPostView(
     toc: !focus && features.toc !== false,
     backlinks: !focus && features.backlinks !== false,
   };
+}
+
+/**
+ * Whether the post's text already shows its cover, so the page doesn't show
+ * the same image twice. Compares files, not names: `cover` is an imported
+ * image (or a URL), and `rendered` lists the images Astro found in the text.
+ * MDX posts have no such list, so their cover always shows.
+ */
+export function isCoverInBody(
+  cover: string | object | undefined,
+  rendered: { html?: string; metadata?: Record<string, any> } | undefined,
+  filePath: string | undefined,
+): boolean {
+  if (!cover || !rendered) return false;
+  if (typeof cover === 'string') {
+    return rendered.html?.includes(`src="${cover.replace(/&/g, '&amp;')}"`) ?? false;
+  }
+
+  const file = (cover as { fsPath?: string }).fsPath;
+  const images: string[] = rendered.metadata?.localImagePaths ?? [];
+  if (!file || !filePath) return false;
+  return images.some((path) => resolve(dirname(filePath), path) === resolve(file));
 }
 
 /**

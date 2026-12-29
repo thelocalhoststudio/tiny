@@ -313,12 +313,26 @@ assert.equal(getPostSection(undefined), undefined);
 console.log('✓ post section: ok');
 
 // 6.1.2 Focus mode keeps only title, body, date line and adjacent links
-import { getPostView } from '../src/utils/content.ts';
+import { getPostView, isCoverInBody } from '../src/utils/content.ts';
 assert.deepEqual(getPostView({}), { focus: false, cover: true, breadcrumbs: true, stats: true, tags: true, toc: true, backlinks: true });
 assert.deepEqual(getPostView({ focus: false }, { toc: false }), { focus: false, cover: true, breadcrumbs: true, stats: true, tags: true, toc: false, backlinks: true });
 assert.deepEqual(getPostView({ focus: true }), { focus: true, cover: false, breadcrumbs: false, stats: false, tags: false, toc: false, backlinks: false });
 assert.deepEqual(getPostView({ focus: true }, { toc: true, backlinks: true }).toc, false, 'focus overrides enabled features');
 console.log('✓ focus mode view: ok');
+
+// 6.1.2.1 A cover already shown in the text isn't repeated
+const coverImage = { src: '/_astro/a.jpg', fsPath: join(process.cwd(), 'posts/trip/attachments/a.jpg') };
+const shows = (...localImagePaths: string[]) => ({ html: '', metadata: { localImagePaths } });
+const tripPost = 'posts/trip/index.md';
+assert.equal(isCoverInBody(coverImage, shows('./b.jpg', './attachments/a.jpg'), tripPost), true);
+assert.equal(isCoverInBody({ fsPath: 'posts/trip/attachments/a.jpg' }, shows('./attachments/a.jpg'), tripPost), true, 'path from the project root');
+assert.equal(isCoverInBody(coverImage, shows('../other/attachments/a.jpg'), tripPost), false, 'same name, other file');
+assert.equal(isCoverInBody(coverImage, shows(), tripPost), false);
+assert.equal(isCoverInBody(coverImage, undefined, tripPost), false, 'MDX has no image list');
+assert.equal(isCoverInBody('https://x.com/a.jpg?w=1&h=2', { html: '<img src="https://x.com/a.jpg?w=1&amp;h=2">' }, tripPost), true);
+assert.equal(isCoverInBody('/a.jpg', { html: '<img src="/b/a.jpg">' }, tripPost), false);
+assert.equal(isCoverInBody(undefined, shows('./a.jpg'), tripPost), false);
+console.log('✓ repeated covers: ok');
 
 // 6.1.3 site/custom.css: optional, read from the content directory
 import { loadCustomCss } from '../src/utils/custom-css.ts';
