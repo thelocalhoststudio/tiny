@@ -13,6 +13,7 @@ import {
   getAdjacentPosts,
   getPostSection,
   getPostView,
+  isCoverInBody,
   FOCUS_WORD_LIMIT,
 } from "@/utils/content";
 import { getPostBreadcrumbs } from "@/utils/browse";
@@ -37,6 +38,7 @@ const section = getPostSection(post.filePath);
 const siteConfig = await getConfig();
 const stats = getPostStats(post);
 const view = getPostView(post.data, siteConfig.features);
+const showCover = view.cover && !isCoverInBody(cover, post.rendered, post.filePath);
 const showBacklinks = view.backlinks;
 const showToc = view.toc;
 const inboundPosts = showBacklinks ? await getInboundLinks(post) : [];
@@ -84,7 +86,7 @@ const tagLinks = tags.map((tag) => ({
       />
     )}
 
-    {view.cover && cover && (
+    {showCover && cover && (
       <div class="post-cover">
         {typeof cover === "string" ? (
           <img src={getAssetPath(cover)} alt="" decoding="async" />

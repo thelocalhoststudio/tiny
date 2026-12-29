@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
 ### Fixed
 - **Wikilinks and `slug`**: `[[Post Title]]` now goes to the post's real URL when its frontmatter sets a `slug`. Before, the URL was made from the link text. Wikilinks can also use a post's path, file name or `aliases`, and backlinks follow the same rules.
 
 ### Added
-- **Post cover**: `cover` in a post's frontmatter is shown under the title on the post's page, never in lists. It takes Obsidian's `[[path]]` form, a path, a file name in `attachments/`, or a URL. Posts that already have a `cover` will start showing it.
+- **Post cover**: `cover` in a post's frontmatter is shown under the title on the post's page, never in lists. It takes Obsidian's `[[path]]` form, a path, a file name in `attachments/`, or a URL. Posts that already have a `cover` will start showing it, unless the same image is already in the text.
 
 ## [0.5.2] - 2026-12-19
 
