@@ -1232,6 +1232,20 @@ th {
   text-decoration: none;
 }
 
+/* ── Post cover ────────────────────────────────────────────────────────────── */
+.post-cover {
+  margin: 0 0 2rem;
+}
+
+.post-cover img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border-radius: 2px;
+}
+
 /* ── Galleries & Pure CSS Lightbox ─────────────────────────────────────────── */
 .gallery-grid {
   columns: 2;

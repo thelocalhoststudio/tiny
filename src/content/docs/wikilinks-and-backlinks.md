@@ -20,6 +20,18 @@ Tiny's Markdown pipeline recognises standard Obsidian-compatible wikilinks:
 
 Heading fragments use the same rule as the `id` Astro gives each heading (GitHub-style): punctuation is dropped and accents are kept, so `[[Post#Tools & Craft]]` links to `#tools--craft` and `[[Post#Café]]` to `#café`.
 
+### How a Post Is Found
+
+The text before `|` or `#` can be any of the following. If two posts match, the one higher in this list wins:
+
+1. The post's URL path, including a `slug` set in its frontmatter (`[[dudhwa]]`)
+2. Its path in the content folder (`[[posts/_travels/_2026/dudhwa/index]]`)
+3. Its file name, or the folder name for an `index.md`
+4. Its `title` (`[[Dudhwa National Park]]`)
+5. One of its `aliases`
+
+Upper and lower case and punctuation don't matter. Text that matches no post links to `/posts/` plus the slug of that text.
+
 ### Important: Route Scope Limitation
 
 > [!WARNING] Resolution Scope

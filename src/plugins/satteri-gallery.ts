@@ -17,7 +17,7 @@ import { CONTENT_ROOT } from '../utils/paths.ts';
 import type { Element, ElementContent, Text as HastText } from 'hast';
 
 // ── MDAST plugin: normalize vault-absolute image paths ───────────────────────
-function resolveVaultImageUrl(url: string, fileURL: URL | undefined): string {
+export function resolveVaultImageUrl(url: string, fileURL: URL | undefined): string {
   if (/^https?:\/\//.test(url)) return url;
   if (url.startsWith('/') || url.startsWith('./') || url.startsWith('../')) return url;
 

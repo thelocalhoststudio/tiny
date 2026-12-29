@@ -4,6 +4,7 @@
  * to `/posts/<slug>` paths.
  */
 import { slugify } from '../utils/text.ts';
+import { resolvePostTarget } from '../utils/post-index.ts';
 
 /**
  * Resolve relative markdown file links (`./design.md`, `../posts/design.md#heading`)
@@ -41,7 +42,7 @@ export const linkedIds = (body: string): string[] => {
   }
 
   for (const m of body.matchAll(WIKILINK)) {
-    ids.push(slugify(m[1]!.trim()));
+    ids.push(resolvePostTarget(m[1]!.trim()));
   }
 
   return [...new Set(ids)];
